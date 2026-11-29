@@ -72,6 +72,8 @@ ol.steps li::before{content:counter(st);position:absolute;left:14px;top:12px;wid
 .note{background:#fff8e6;border:1px solid #ecd27a;border-radius:12px;padding:14px 18px;font-size:14px}
 .verified{display:flex;gap:10px;align-items:center;background:#e7f6f0;border:1px solid #bfe8d8;border-radius:12px;padding:12px 16px;font-size:14px;color:#084c38;margin:16px 0}
 .cost{font-weight:600;font-size:17px}
+.fbtn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 18px;font-weight:700;font-family:'Archivo';cursor:pointer;font-size:14px;color:var(--navy)}
+.fbtn:hover{border-color:var(--org);color:#b34a00}
 .newsletter{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:16px;padding:26px;margin:30px 0;text-align:center}
 .newsletter h3{margin:0 0 6px;font-size:22px;font-weight:900}
 .newsletter p{color:#cfe0f2;margin:0 0 16px}
@@ -105,13 +107,13 @@ footer.site .social a{background:transparent}
 <p><label><strong>Brand</strong></label><br><select name="brand" id="askbrand" required style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff"><option value="" selected disabled>Choose your brand</option><option value="LG">LG</option><option value="Samsung">Samsung</option><option value="Whirlpool">Whirlpool</option><option value="Maytag">Maytag</option><option value="Bosch">Bosch</option><option value="GE">GE</option><option value="Frigidaire">Frigidaire</option><option value="Kenmore">Kenmore</option><option value="Electrolux">Electrolux</option><option value="Haier">Haier</option><option value="Other">Other</option></select></p>
 <p><label><strong>Error code shown</strong></label><br><select name="code" id="askcode" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff"><option value="" selected>Choose the brand first</option></select><input name="code if not listed" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;margin-top:8px" placeholder="Or type the code exactly as shown on the display"></p>
 <p><label><strong>Model number (if you know it)</strong></label><br><input name="model" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff" placeholder="On a sticker inside the door"></p>
-<p><label><strong>What happened?</strong></label><br><textarea name="message" rows="4" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff" placeholder="When does the code appear? Any noise, leaks or smells?"></textarea></p>
+<p><label><strong>What happened?</strong></label><br><textarea name="message" id="askmsg" rows="4" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff" placeholder="When does the code appear? Any noise, leaks or smells?"></textarea></p>
 <p><label><strong>Your email (optional)</strong></label><br><input type="email" name="email" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff" placeholder="Only if you want the answer sent to you as well"></p>
 <button type="submit" style="background:var(--org);color:#fff;border:0;border-radius:10px;padding:12px 22px;font-weight:700;font-family:'Archivo';cursor:pointer;font-size:15px">Send my question</button>
 </form></div>
 <div class="note">Your question lands straight in our inbox — no email app needed. We read every question; the most-asked codes become full guides.</div>
 <script>
-var BRAND_CODES = {"LG": ["OE", "UE", "IE", "dE", "LE", "FE", "PE", "tE", "CL"], "Samsung": ["4C", "5C", "UE", "dC", "LC", "SUD"]};
+var BRAND_CODES = {"LG": ["OE", "UE", "IE", "dE", "LE", "FE", "PE", "tE", "CL"], "Samsung": ["4C", "5C", "UE", "dC", "LC", "SUD", "1E"], "Whirlpool": ["F21", "F20", "F/dL", "F22"]};
 var bsel=document.getElementById('askbrand'),csel=document.getElementById('askcode');
 bsel.addEventListener('change',function(){
   var codes=BRAND_CODES[bsel.value]||[];
@@ -122,6 +124,19 @@ bsel.addEventListener('change',function(){
   codes.forEach(function(cd){var o=document.createElement('option');o.value=cd;o.textContent=cd;csel.appendChild(o);});
   var other=document.createElement('option');other.value='Not listed';other.textContent='Not listed here';csel.appendChild(other);
 });
+(function(){
+  var q=new URLSearchParams(location.search);
+  if(q.get('type')!=='report')return;
+  var b=q.get('brand')||'',cd=q.get('code')||'';
+  if(b&&bsel.querySelector('option[value="'+b+'"]')){bsel.value=b;bsel.dispatchEvent(new Event('change'));}
+  if(cd&&csel.querySelector('option[value="'+cd+'"]')){csel.value=cd;}
+  var m=document.getElementById('askmsg');
+  if(m){m.value='Report — missing or incorrect code:
+
+Brand: '+b+'
+Code shown: '+cd+'
+What is wrong: ';}
+})();
 </script>
 </main>
 <footer class="site"><div class="fwrap">

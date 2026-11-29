@@ -172,6 +172,72 @@ CODES = [
            "Use HE detergent and reduce the dose — most loads need far less than the cap suggests."],
    cost="$0.",
    pro="No pro needed unless SUD appears even with tiny amounts of HE detergent, which can point to a sensor issue."),
+ dict(brand="Samsung", appliance="Washer", code="1E", slug="samsung-washer-1e-error",
+   meaning="Water level sensor error (1E, older models E7; also shown as 1C) — the water level sensor is not reporting correctly, so the washer stops and usually drains for about 3 minutes.",
+   causes=["Failed water level (pressure) sensor",
+           "Pressure hose to the sensor kinked, folded or clogged with residue",
+           "Loose or corroded sensor wiring connector",
+           "Excess suds confusing the level reading"],
+   checks=["Switch the washer off at the mains, wait 1 minute, then switch it back on and start a new programme — a one-off 1E can be a glitch.",
+           "Check for leaks around and under the machine; even a small leak can trigger the sensor.",
+           "Check the hoses behind the washer are not kinked, and run an empty cycle with no detergent — if suds appear, keep running empty cycles until they stop, then retry.",
+           "If 1E returns right away on an empty drum, the sensor or its hose is the likely fault — that is technician work."],
+   cost="Water level sensor replacement: roughly $110–$200 fitted; the part is usually $15–$40.",
+   pro="Call a pro if 1E returns after a power reset with no leaks and no suds — sensor testing needs a multimeter and the part must match your model.",
+   verified="29 Nov 2026"),
+ # ---------------- WHIRLPOOL WASHER ----------------
+ dict(brand="Whirlpool", appliance="Washer", code="F21", slug="whirlpool-washer-f21-error",
+   meaning="Long drain error (F21, shown as F02 or F/02 on older Duet models) — the washer is taking too long to drain the water out.",
+   causes=["Clogged drain pump filter (the most common cause)",
+           "Kinked, frozen or blocked drain hose, or a hose raised more than 96 in (2.4 m) above the floor",
+           "Drain pump jammed by a coin or small item, or pump failed",
+           "Excessive suds slowing the drain"],
+   checks=["Press PAUSE/CANCEL twice to cancel the cycle, then unplug the washer.",
+           "On front loaders the pump filter is behind the lower front panel (or a small access door): place towels down, unscrew it slowly and clean it out.",
+           "Check the drain hose along its length for kinks or blockages and confirm it is not raised more than 96 in above the floor.",
+           "Plug back in, re-select the cycle and press START. If F21 returns with a clean filter and clear hose, the pump is the likely fault."],
+   cost="$0 for a filter/hose clean. Drain pump replacement: roughly $120–$250 fitted.",
+   pro="Call a pro if the filter and hose are clear but the washer still will not drain.",
+   verified="29 Nov 2026"),
+ dict(brand="Whirlpool", appliance="Washer", code="F20", slug="whirlpool-washer-f20-error",
+   meaning="Water inlet problem (F20, shown as F/H on older Duet models; F8E1 on newer models) — no water, or not enough water, is entering the washer.",
+   causes=["Hot and cold water taps not fully open",
+           "Clogged mesh screens where the inlet hoses meet the washer",
+           "Kinked or frozen inlet hoses, or low household water pressure",
+           "Failed water inlet valve"],
+   checks=["Press PAUSE/CANCEL twice to cancel the cycle, then unplug the washer.",
+           "Check both hot and cold taps are fully open and water pressure is normal at a nearby tap.",
+           "Turn off the taps, disconnect the inlet hoses at the washer and clean the small mesh screens inside.",
+           "Reconnect, plug in, re-select the cycle and press START. If F20 returns with good pressure and clean screens, the inlet valve is the likely fault."],
+   cost="$0 for taps/screens. Inlet valve replacement: roughly $130–$250 fitted.",
+   pro="Call a pro if the valve buzzes but no water enters, or if there is any sign of leaking at the valve.",
+   verified="29 Nov 2026"),
+ dict(brand="Whirlpool", appliance="Washer", code="F/dL", slug="whirlpool-washer-fdl-error",
+   meaning="Door lock error (F/dL on older Duet models — the display alternates between 'F' and 'dL'; shown as F22 on later models) — the door cannot be locked, so the washer will not start.",
+   causes=["Door not fully closed, or laundry caught between the door and the seal",
+           "Torn or damaged door seal (boot) stopping the door from closing properly",
+           "Broken door lock mechanism or a loose wiring connection to the lock",
+           "Items caught in the drain pump filter (can block the lock sequence on some models)"],
+   checks=["Open the door and check nothing is caught between the door and the rubber seal; inspect the seal for rips or tears.",
+           "Close the door firmly until it clicks — the washer tries to lock about six times before showing F/dL.",
+           "Press PAUSE/CANCEL twice, then POWER and START to retry.",
+           "If the door latches but F/dL stays, the lock assembly or its wiring has usually failed."],
+   cost="$0 if it was laundry in the seal. Door lock replacement: roughly $120–$230 fitted; the part is typically $25–$60.",
+   pro="Call a pro if the door will not unlock with laundry inside, or if the lock mechanism is visibly broken.",
+   verified="29 Nov 2026"),
+ dict(brand="Whirlpool", appliance="Washer", code="F22", slug="whirlpool-washer-f22-error",
+   meaning="Front door lock error (F22 — the newer display form of F/dL) — the washer cannot lock the door, so the cycle will not start.",
+   causes=["Door not firmly shut, or laundry sticking out past the door opening",
+           "Overloaded drum keeping the door from closing completely",
+           "Damaged door latch or failed door lock switch",
+           "Loose wiring between the lock and the control board"],
+   checks=["Press PAUSE/CANCEL twice to cancel the cycle.",
+           "Open the door, check for laundry sticking out beyond the opening, and reduce the load if the drum is packed.",
+           "Close the door firmly until it latches, then press POWER and select START.",
+           "If the door visibly closes and latches but F22 stays, the lock assembly has usually failed."],
+   cost="$0 if it was the load or the seal. Door lock replacement: roughly $120–$230 fitted.",
+   pro="Call a pro if the door is stuck locked with laundry inside, or if the lock has failed after the checks above.",
+   verified="29 Nov 2026"),
 ]
 
 CSS = """
@@ -238,6 +304,8 @@ ol.steps li::before{content:counter(st);position:absolute;left:14px;top:12px;wid
 .note{background:#fff8e6;border:1px solid #ecd27a;border-radius:12px;padding:14px 18px;font-size:14px}
 .verified{display:flex;gap:10px;align-items:center;background:#e7f6f0;border:1px solid #bfe8d8;border-radius:12px;padding:12px 16px;font-size:14px;color:#084c38;margin:16px 0}
 .cost{font-weight:600;font-size:17px}
+.fbtn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 18px;font-weight:700;font-family:'Archivo';cursor:pointer;font-size:14px;color:var(--navy)}
+.fbtn:hover{border-color:var(--org);color:#b34a00}
 .newsletter{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:16px;padding:26px;margin:30px 0;text-align:center}
 .newsletter h3{margin:0 0 6px;font-size:22px;font-weight:900}
 .newsletter p{color:#cfe0f2;margin:0 0 16px}
@@ -305,8 +373,9 @@ def page(title, body, desc, hero=""):
 </footer>
 </body></html>"""
 
-DIFF = {"OE":"Easy DIY","UE":"Easy DIY","IE":"Easy DIY","CL":"Easy DIY","4C":"Easy DIY","5C":"Easy DIY","SUD":"Easy DIY",
-        "dE":"Moderate DIY","dC":"Moderate DIY","FE":"Moderate DIY","LC":"Moderate DIY","LE":"Pro recommended","PE":"Pro recommended","tE":"Pro recommended"}
+DIFF = {"OE":"Easy DIY","UE":"Easy DIY","IE":"Easy DIY","CL":"Easy DIY","4C":"Easy DIY","5C":"Easy DIY","SUD":"Easy DIY","F21":"Easy DIY","F20":"Easy DIY",
+        "dE":"Moderate DIY","dC":"Moderate DIY","FE":"Moderate DIY","LC":"Moderate DIY","F/dL":"Moderate DIY","F22":"Moderate DIY",
+        "LE":"Pro recommended","PE":"Pro recommended","tE":"Pro recommended","1E":"Pro recommended"}
 
 urls = ["index.html"]
 # code pages
@@ -332,13 +401,25 @@ for c in CODES:
 <h2>Safe checks you can do yourself</h2><ol class="steps">{ols}</ol>
 <h2>What a repair usually costs</h2><div class="card"><p class="cost">{html.escape(c['cost'])}</p></div>
 <h2>When to call a professional</h2><p>{html.escape(c['pro'])}</p>
-<div class="verified"><span>✔</span><span><strong>Verified source:</strong> this guide was checked against {c['brand']}'s official documentation for this code, and cross-checked with technician references, on 26 Nov 2026.</span></div>
+<div class="verified"><span>✔</span><span><strong>Verified source:</strong> this guide was checked against {c['brand']}'s official documentation for this code, and cross-checked with technician references, on {c.get("verified", "26 Nov 2026")}.</span></div>
 <div class="note">Safety first: unplug the washer and close its water taps before opening any panel or filter. Codes can vary slightly between models — your user manual is the final reference for your exact machine.</div>
 <h2>More {c['brand']} washer codes</h2><div class="grid">{rel}</div>
 <div class="card" style="border-color:var(--org);background:#fff8f2"><p class="kicker">Still stuck?</p>
 <p style="margin:4px 0 10px"><strong>Ask a Fix:</strong> tell us your brand, model and the code you are seeing — unlisted codes go to the top of our research list and the answer becomes a published guide.</p>
 <a href="/contact.html" style="display:inline-block;background:var(--org);color:#fff;text-decoration:none;font-weight:700;font-family:'Archivo';padding:11px 20px;border-radius:10px">Ask about my code →</a>
-<p style="margin:10px 0 0;font-size:13px;color:var(--mut)">Every answer is checked against the manufacturer's documentation before it is published.</p></div>
+<p style="margin:10px 0 0;font-size:13px;color:var(--mut)">Every answer is checked against the manufacturer's documentation before it is published.</p>
+<p style="margin:8px 0 0;font-size:13px;color:var(--mut)">Spotted a mistake, or a code we do not cover? <a href="/contact.html?type=report&brand={c['brand']}&code={html.escape(c['code'], quote=True)}">Report a missing or incorrect code</a></p></div>
+<div class="card" id="feedback"><p class="kicker">Was this guide useful?</p>
+<p style="margin:4px 0 12px"><strong>Did this fix your problem?</strong></p>
+<form action="https://formsubmit.co/fixerrorguide@gmail.com" method="POST" style="display:flex;gap:8px;flex-wrap:wrap">
+<input type="hidden" name="_subject" value="Fix feedback: {c['brand']} {c['code']}">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://fixerrorguide.mrhossamyahya.workers.dev/{c['slug']}.html#feedback">
+<button class="fbtn" type="submit" name="fixed" value="Yes">Yes, it helped</button>
+<button class="fbtn" type="submit" name="fixed" value="No">No, still broken</button>
+</form>
+<p style="margin:10px 0 0;font-size:13px;color:var(--mut)">Your answer helps us decide which codes to improve next — no email needed.</p></div>
 {code_schema}
 {NEWSLETTER}
 """
@@ -393,7 +474,7 @@ ABOUT = f"""
 <h2>By the numbers</h2>
 <div class="stats" style="justify-content:flex-start">
 <div class="stat" style="background:#eef3fa;border-color:var(--line)"><b style="color:var(--navy)">{len(CODES)}+</b><span style="color:var(--mut)">codes decoded so far</span></div>
-<div class="stat" style="background:#eef3fa;border-color:var(--line)"><b style="color:var(--navy)">2</b><span style="color:var(--mut)">brands, growing weekly</span></div>
+<div class="stat" style="background:#eef3fa;border-color:var(--line)"><b style="color:var(--navy)">{len(brands)}</b><span style="color:var(--mut)">brands, growing weekly</span></div>
 <div class="stat" style="background:#eef3fa;border-color:var(--line)"><b style="color:var(--navy)">100%</b><span style="color:var(--mut)">checked vs manufacturer docs</span></div>
 </div>
 <h2>How every guide is made</h2>
@@ -455,7 +536,7 @@ CONTACT = """
 <p><label><strong>Brand</strong></label><br><select name="brand" id="askbrand" required style="__FIELD__"><option value="" selected disabled>Choose your brand</option>__BRAND_OPTIONS__</select></p>
 <p><label><strong>Error code shown</strong></label><br><select name="code" id="askcode" style="__FIELD__"><option value="" selected>Choose the brand first</option></select><input name="code if not listed" style="__FIELD__;margin-top:8px" placeholder="Or type the code exactly as shown on the display"></p>
 <p><label><strong>Model number (if you know it)</strong></label><br><input name="model" style="__FIELD__" placeholder="On a sticker inside the door"></p>
-<p><label><strong>What happened?</strong></label><br><textarea name="message" rows="4" style="__FIELD__" placeholder="When does the code appear? Any noise, leaks or smells?"></textarea></p>
+<p><label><strong>What happened?</strong></label><br><textarea name="message" id="askmsg" rows="4" style="__FIELD__" placeholder="When does the code appear? Any noise, leaks or smells?"></textarea></p>
 <p><label><strong>Your email (optional)</strong></label><br><input type="email" name="email" style="__FIELD__" placeholder="Only if you want the answer sent to you as well"></p>
 <button type="submit" style="background:var(--org);color:#fff;border:0;border-radius:10px;padding:12px 22px;font-weight:700;font-family:'Archivo';cursor:pointer;font-size:15px">Send my question</button>
 </form></div>
@@ -472,6 +553,15 @@ bsel.addEventListener('change',function(){
   codes.forEach(function(cd){var o=document.createElement('option');o.value=cd;o.textContent=cd;csel.appendChild(o);});
   var other=document.createElement('option');other.value='Not listed';other.textContent='Not listed here';csel.appendChild(other);
 });
+(function(){
+  var q=new URLSearchParams(location.search);
+  if(q.get('type')!=='report')return;
+  var b=q.get('brand')||'',cd=q.get('code')||'';
+  if(b&&bsel.querySelector('option[value="'+b+'"]')){bsel.value=b;bsel.dispatchEvent(new Event('change'));}
+  if(cd&&csel.querySelector('option[value="'+cd+'"]')){csel.value=cd;}
+  var m=document.getElementById('askmsg');
+  if(m){m.value='Report — missing or incorrect code:\n\nBrand: '+b+'\nCode shown: '+cd+'\nWhat is wrong: ';}
+})();
 </script>
 """
 CONTACT = (CONTACT.replace("__BRAND_OPTIONS__", BRAND_OPTIONS)

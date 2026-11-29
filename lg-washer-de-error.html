@@ -72,6 +72,8 @@ ol.steps li::before{content:counter(st);position:absolute;left:14px;top:12px;wid
 .note{background:#fff8e6;border:1px solid #ecd27a;border-radius:12px;padding:14px 18px;font-size:14px}
 .verified{display:flex;gap:10px;align-items:center;background:#e7f6f0;border:1px solid #bfe8d8;border-radius:12px;padding:12px 16px;font-size:14px;color:#084c38;margin:16px 0}
 .cost{font-weight:600;font-size:17px}
+.fbtn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 18px;font-weight:700;font-family:'Archivo';cursor:pointer;font-size:14px;color:var(--navy)}
+.fbtn:hover{border-color:var(--org);color:#b34a00}
 .newsletter{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:16px;padding:26px;margin:30px 0;text-align:center}
 .newsletter h3{margin:0 0 6px;font-size:22px;font-weight:900}
 .newsletter p{color:#cfe0f2;margin:0 0 16px}
@@ -109,7 +111,19 @@ footer.site .social a{background:transparent}
 <div class="card" style="border-color:var(--org);background:#fff8f2"><p class="kicker">Still stuck?</p>
 <p style="margin:4px 0 10px"><strong>Ask a Fix:</strong> tell us your brand, model and the code you are seeing — unlisted codes go to the top of our research list and the answer becomes a published guide.</p>
 <a href="/contact.html" style="display:inline-block;background:var(--org);color:#fff;text-decoration:none;font-weight:700;font-family:'Archivo';padding:11px 20px;border-radius:10px">Ask about my code →</a>
-<p style="margin:10px 0 0;font-size:13px;color:var(--mut)">Every answer is checked against the manufacturer's documentation before it is published.</p></div>
+<p style="margin:10px 0 0;font-size:13px;color:var(--mut)">Every answer is checked against the manufacturer's documentation before it is published.</p>
+<p style="margin:8px 0 0;font-size:13px;color:var(--mut)">Spotted a mistake, or a code we do not cover? <a href="/contact.html?type=report&brand=LG&code=dE">Report a missing or incorrect code</a></p></div>
+<div class="card" id="feedback"><p class="kicker">Was this guide useful?</p>
+<p style="margin:4px 0 12px"><strong>Did this fix your problem?</strong></p>
+<form action="https://formsubmit.co/fixerrorguide@gmail.com" method="POST" style="display:flex;gap:8px;flex-wrap:wrap">
+<input type="hidden" name="_subject" value="Fix feedback: LG dE">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://fixerrorguide.mrhossamyahya.workers.dev/lg-washer-de-error.html#feedback">
+<button class="fbtn" type="submit" name="fixed" value="Yes">Yes, it helped</button>
+<button class="fbtn" type="submit" name="fixed" value="No">No, still broken</button>
+</form>
+<p style="margin:10px 0 0;font-size:13px;color:var(--mut)">Your answer helps us decide which codes to improve next — no email needed.</p></div>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does LG washer error code dE mean?", "acceptedAnswer": {"@type": "Answer", "text": "Door error — the washer thinks the door is not closed or the door lock has not engaged. Variants dE1 and dE2 point to the door lock switch/sensor."}}, {"@type": "Question", "name": "Can I fix LG error code dE myself?", "acceptedAnswer": {"@type": "Answer", "text": "Difficulty: Moderate DIY. Start with the safe checks in this guide; if the code returns, a technician is recommended."}}]}</script>
 
 <div class="newsletter"><h3>Get the free Washer Error Code Cheat Sheet</h3>
