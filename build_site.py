@@ -238,6 +238,76 @@ CODES = [
    cost="$0 if it was the load or the seal. Door lock replacement: roughly $120–$230 fitted.",
    pro="Call a pro if the door is stuck locked with laundry inside, or if the lock has failed after the checks above.",
    verified="29 Nov 2026"),
+ # ---------------- LG DRYER ----------------
+ dict(brand="LG", appliance="Dryer", code="D80", slug="lg-dryer-d80-error",
+   meaning="Flow Sense warning — the dryer detects about 80% restriction in its exhaust airflow, so hot, moist air cannot leave the drum properly. Drying takes longer and the dryer runs hotter than normal.",
+   causes=["Clogged lint filter (the most common cause — clean it before every load)",
+           "Lint build-up in the exhaust duct behind the dryer or in the wall duct",
+           "Crushed, kinked or disconnected exhaust duct behind the dryer",
+           "Blocked or damaged exterior vent hood (flap stuck shut, or lint packed at the outlet)",
+           "Exhaust duct too long or with too many bends for the dryer"],
+   checks=["Unplug the dryer. Remove the lint filter, roll the lint off with your fingers, and wash the filter with soap and water if it is coated with residue; let it dry completely before reinstalling.",
+           "With the dryer unplugged, inspect the exhaust duct behind it for crushing, kinks or disconnection, and clear any lint you can reach.",
+           "Check the outside vent hood: clear lint and debris and make sure the flap opens freely.",
+           "Reconnect the duct, plug the dryer back in and run a cycle. Check for strong airflow at the outside vent. If D80 returns with a clear vent, run the duct check in your owner's manual or contact LG support."],
+   cost="$0 for a lint filter and duct clean. Professional vent cleaning: roughly $100–$200.",
+   pro="Call a pro if the vent runs through walls or the roof and cannot be reached, or if you smell burning — stop using the dryer and have the dryer and vent inspected before using it again.",
+   verified="3 Dec 2026"),
+ dict(brand="LG", appliance="Dryer", code="D90", slug="lg-dryer-d90-error",
+   meaning="Flow Sense warning — the dryer detects about 90% restriction in its exhaust airflow. The dryer will shut itself down to protect against overheating; do not keep running it until the vent is cleared.",
+   causes=["Severely clogged exhaust duct (lint packed in the wall duct or at the outside vent)",
+           "Clogged or residue-coated lint filter",
+           "Crushed or kinked duct behind the dryer",
+           "Exterior vent flap stuck shut or blocked",
+           "Excessive duct length or too many bends"],
+   checks=["Stop using the dryer. Unplug it and clean the lint filter thoroughly — wash it with soap and water if it is coated with residue and let it dry completely.",
+           "With the dryer unplugged, inspect the exhaust duct behind it for crushing, kinks or disconnection, and clear any lint you can reach.",
+           "Check the outside vent hood: clear lint and debris and make sure the flap opens freely.",
+           "If the household duct is long or inaccessible, have a vent cleaning specialist inspect and clean it. Reconnect, plug back in and run a cycle — if D90 returns with a confirmed-clear vent, contact LG support."],
+   cost="$0 for a filter and accessible duct clean. Professional vent cleaning: roughly $100–$200.",
+   pro="Stop using the dryer until the vent is inspected and cleared. Call a vent-cleaning professional if the duct is long or inaccessible, or LG service if the code persists with a confirmed-clear vent.",
+   verified="3 Dec 2026"),
+ # ---------------- SAMSUNG DRYER ----------------
+ dict(brand="Samsung", appliance="Dryer", code="HE", slug="samsung-dryer-he-error",
+   meaning="Heating error (HE, shown as HC on some models) — the dryer is getting too hot, or the heater is not working correctly. On heat-pump models it can mean the compressor is overheating.",
+   causes=["Clogged lint screen or blocked exhaust vent trapping heat (the most common cause)",
+           "Low supply voltage on electric models (heater not getting hot enough)",
+           "Faulty thermistor or temperature sensor",
+           "Failed heating element (electric) or burner not lighting (gas)",
+           "Tripped circuit breaker on one leg of the 240 V supply"],
+   checks=["Unplug the dryer (and on a gas dryer, close the gas valve). Clean the lint screen thoroughly and check the exhaust vent all the way outside for lint blockages.",
+           "Check your home's circuit breakers — reset any that have tripped. On electric dryers both legs of the 240 V circuit must be live; if the drum turns but there is no heat, one leg may be down.",
+           "Plug back in and run a short timed dry. If HE returns with a clean vent and good power, the heater, thermistor or control board needs testing — technician work."],
+   cost="$0 for a lint/vent clean. Heating element: roughly $150–$300 fitted. Thermistor/sensor: roughly $120–$220 fitted.",
+   pro="Call a pro if HE returns after cleaning the lint screen and vent — heater and sensor testing involves live 240 V circuits.",
+   verified="3 Dec 2026"),
+ dict(brand="Samsung", appliance="Dryer", code="9C1", slug="samsung-dryer-9c1-error",
+   meaning="Voltage error (9C1, also shown as 9E, 2E or 9E1) — the voltage supplied to the dryer is abnormal, so the dryer stops to protect its electronics.",
+   causes=["Dryer running on an extension cord or a shared circuit",
+           "Power cord installed incorrectly (electric models)",
+           "Low or unstable household voltage",
+           "Dryer operated within 5 seconds of turning on a stacked washer (multi-control kit false alarm — fixed by a software update)",
+           "Faulty main control board power sensing (if the supply is confirmed good)"],
+   checks=["Plug the dryer directly into its own dedicated outlet — no extension cord, no shared circuit.",
+           "Check the breaker for the dryer circuit and reset it if tripped. On electric models, confirm the power cord is installed correctly (check your installation manual).",
+           "If the dryer is stacked on a washer with a multi-control kit, wait a few seconds after starting the washer before using the dryer, and check the SmartThings app for a software update.",
+           "If the power supply is confirmed good and 9C1 returns, the board's power sensing circuit may be faulty."],
+   cost="$0 if it was the cord or circuit. Electrician voltage check: roughly $100–$200. Control board: roughly $250–$450 fitted.",
+   pro="Call an electrician if the outlet voltage is suspect, or a technician if the supply is good and the code keeps returning.",
+   verified="3 Dec 2026"),
+ # ---------------- WHIRLPOOL DRYER ----------------
+ dict(brand="Whirlpool", appliance="Dryer", code="F01", slug="whirlpool-dryer-f01-error",
+   meaning="Main electronic control board failure (F01) — the dryer's main control board has failed, usually after a power surge or outage. The dryer cannot run until the board is reset or replaced.",
+   causes=["Power surge, brownout or outage damaging the control board (the most common trigger)",
+           "Burnt relay contact on the control board",
+           "Damaged wiring or loose harness connections to the board",
+           "Failed thermistor or door switch confusing the board (less common)"],
+   checks=["Unplug the dryer (or switch off its breaker) for 10 minutes to let the board fully reset, then restore power and try a short timed dry cycle.",
+           "If F01 returns immediately, the board has a permanent fault — note whether the dryer beeps continuously or stops mid-cycle.",
+           "Do not open the control console yourself unless you are comfortable with mains-voltage electronics; board inspection means checking for scorch marks, burnt relays or loose harnesses with the power off."],
+   cost="Control board replacement: roughly $250–$450 fitted; the part alone is typically $150–$300.",
+   pro="Call a pro in most cases — F01 that survives a 10-minute power reset almost always needs a new main control board, and board replacement must match your exact model.",
+   verified="3 Dec 2026"),
 ]
 
 CSS = """
@@ -310,7 +380,7 @@ ol.steps li::before{content:counter(st);position:absolute;left:14px;top:12px;wid
 .newsletter h3{margin:0 0 6px;font-size:22px;font-weight:900}
 .newsletter p{color:#cfe0f2;margin:0 0 16px}
 .newsletter form{display:flex;gap:6px;max-width:480px;margin:0 auto;background:#fff;padding:6px;border-radius:12px}
-.newsletter input{flex:1;border:0;outline:0;padding:10px 12px;font-size:15px;font-family:'Inter'}
+.newsletter input{flex:1;border:1.5px solid #b9cbdf;background:#eef4fa;border-radius:9px;outline:0;padding:10px 12px;font-size:15px;font-family:'Inter';min-width:0}
 .newsletter button{background:var(--org);color:#fff;border:0;border-radius:9px;padding:10px 18px;font-weight:700;font-family:'Archivo';cursor:pointer}
 footer.site{background:var(--navy);color:#cfe0f2;margin-top:20px}
 .fwrap{max-width:1060px;margin:0 auto;padding:34px 18px 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
@@ -320,6 +390,27 @@ footer.site a:hover{color:#fff}
 .fbot{border-top:1px solid rgba(255,255,255,.14);padding:14px 18px;text-align:center;font-size:12.5px;color:#8fa9c4;max-width:1060px;margin:0 auto}
 footer.site .social a{background:transparent}
 @media(max-width:640px){.hero h1{font-size:31px}.codebadge{font-size:40px}h1.ptitle{font-size:26px}}
+.finder{position:relative}
+.finder select,.finder input{width:100%;padding:11px 12px;border:1.5px solid #b9cbdf;background:#eef4fa;border-radius:9px;font-size:15px;font-family:'Inter';outline:0}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 26px rgba(10,37,64,.16);z-index:20;overflow:hidden}
+.sugg a{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;color:var(--ink);text-decoration:none;font-weight:600}
+.sugg a:hover{background:#fff4ec}
+.sugg a span{color:var(--mut);font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap}
+.toolgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:16px 0}
+.toolcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);display:block;transition:.15s;box-shadow:0 2px 8px rgba(10,37,64,.04)}
+.toolcard:hover{transform:translateY(-3px);border-color:var(--org);box-shadow:0 8px 20px rgba(10,37,64,.12)}
+.toolcard h3{margin:0 0 4px;font-size:18px}
+.toolcard p{margin:0;color:var(--mut);font-size:14px}
+select.fin,input.fin{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;font-family:'Inter'}
+table.data{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+table.data th{background:var(--navy);color:#fff;text-align:left;padding:9px 12px;font-family:'Archivo';font-size:13px;letter-spacing:.4px}
+table.data td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.data tr:nth-child(even) td{background:#f6f9fd}
+.verdict{border-radius:14px;padding:20px 22px;margin:16px 0;border:1px solid var(--line)}
+.verdict h3{margin:0 0 6px;font-size:20px}
+.verdict.rep{background:#e7f6f0;border-color:#bfe8d8}
+.verdict.repl{background:#fdeeee;border-color:#f3c2c2}
+.verdict.mid{background:#fff8e6;border-color:#ecd27a}
 """
 
 LOGO_SVG = """<svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#ff6b1a"/><path d="M30.6 12.2a7.4 7.4 0 0 0-6.9 9.6L12 33.5a4.14 4.14 0 1 0 5.9 5.9l11.6-11.7a7.4 7.4 0 0 0 9.7-7l-4.9 4.9-3.3-1-1-3.3 4.6-4.9z" fill="#fff"/></svg>"""
@@ -337,11 +428,11 @@ def social_html():
 FAVICON = "data:image/svg+xml," + ("%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='2' y='2' width='44' height='44' rx='11' fill='%23ff6b1a'/%3E%3Cpath d='M30.6 12.2a7.4 7.4 0 0 0-6.9 9.6L12 33.5a4.14 4.14 0 1 0 5.9 5.9l11.6-11.7a7.4 7.4 0 0 0 9.7-7l-4.9 4.9-3.3-1-1-3.3 4.6-4.9z' fill='%23fff'/%3E%3C/svg%3E")
 
 NEWSLETTER = """
-<div class="newsletter"><h3>Get the free Washer Error Code Cheat Sheet</h3>
-<p>Every LG and Samsung washer code on one printable page: what it means and the first safe check. Plus one decoded code and one do-it-yourself fix in your inbox, every week.</p>
-<form action="https://buttondown.com/api/emails/embed-subscribe/fixerrorguide" method="post" target="_blank"><input type="email" name="email" required placeholder="Your email address"><button type="submit">Send my cheat sheet</button></form>
-<p style="margin:12px 0 0;font-size:13px">Free PDF &middot; No spam &middot; Unsubscribe anytime</p>
-<p style="margin:6px 0 0;font-size:13px">Rather not wait for the email? <a href="/washer-error-code-cheat-sheet.pdf">Download the cheat sheet directly</a></p></div>
+<div class="newsletter"><h3>Get the free Error Code Cheat Sheets</h3>
+<p>Three printable one-pagers: every LG and Samsung washer code, plus dryer and fridge symptom checklists — what it means and the first safe check. Plus one decoded code and one do-it-yourself fix in your inbox, every week.</p>
+<form action="https://buttondown.com/api/emails/embed-subscribe/fixerrorguide" method="post" onsubmit="var b=this.querySelector('button');b.textContent='Sending…';b.disabled=true;"><input type="email" name="email" required placeholder="Your email address"><button type="submit">Send my cheat sheet</button></form>
+<p style="margin:12px 0 0;font-size:13px">Free PDFs &middot; No spam &middot; Unsubscribe anytime</p>
+<p style="margin:6px 0 0;font-size:13px">Rather not wait for the email? Download directly: <a href="/washer-error-code-cheat-sheet.pdf">Washer cheat sheet</a> &middot; <a href="/dryer-troubleshooting-cheat-sheet.pdf">Dryer cheat sheet</a> &middot; <a href="/fridge-troubleshooting-cheat-sheet.pdf">Fridge cheat sheet</a></p></div>
 """
 
 def page(title, body, desc, hero=""):
@@ -359,7 +450,7 @@ def page(title, body, desc, hero=""):
 <body>
 <header class="site"><div class="hwrap">
 <a class="logo" href="/index.html">{LOGO_SVG}<span><span class="wm">Fix<b>Error</b>Guide</span><small>APPLIANCE ERROR CODES, DECODED</small></span></a>
-<nav class="main"><a href="/index.html">Home</a><a href="/lg-washer-error-codes.html">LG Codes</a><a href="/samsung-washer-error-codes.html">Samsung Codes</a><a href="/faq.html">FAQ</a><a href="/about.html">About</a><a href="/contact.html">Ask a Fix</a><span class="social">{social_html()}</span></nav>
+<nav class="main"><a href="/index.html">Home</a><a href="/lg-washer-error-codes.html">LG Codes</a><a href="/samsung-washer-error-codes.html">Samsung Codes</a><a href="/repair-cost-estimator.html">Repair Costs</a><a href="/faq.html">FAQ</a><a href="/about.html">About</a><a href="/contact.html">Ask a Fix</a><span class="social">{social_html()}</span></nav>
 </div></header>
 {hero}
 <main>{body}</main>
@@ -367,6 +458,7 @@ def page(title, body, desc, hero=""):
 <div><a class="logo" href="/index.html">{LOGO_SVG}<span><span class="wm">Fix<b>Error</b>Guide</span><small>APPLIANCE ERROR CODES, DECODED</small></span></a>
 <p style="font-size:14px;margin:12px 0 0">Every code checked against the manufacturer's own documentation — what it means, what caused it, and what a fair repair costs.</p></div>
 <div><h4>Popular codes</h4><a href="/lg-washer-oe-error.html">LG OE — drain error</a><a href="/samsung-washer-4c-error.html">Samsung 4C — water supply</a><a href="/lg-washer-ue-error.html">LG UE — unbalanced load</a><a href="/samsung-washer-5c-error.html">Samsung 5C — drain error</a></div>
+<div><h4>Free tools</h4><a href="/repair-cost-estimator.html">Repair Cost Estimator</a><a href="/repair-or-replace.html">Repair or Replace?</a><a href="/symptom-finder.html">Symptom Finder</a><a href="/washer-error-code-cheat-sheet.pdf">Washer cheat sheet (PDF)</a></div>
 <div><h4>Follow FixErrorGuide</h4><div class="social">{social_html()}</div><p style="font-size:13.5px">New codes and repair walk-throughs every week, on every channel.</p></div>
 </div>
 <div class="fbot">FixErrorGuide — Always unplug an appliance and turn off its water supply before any check. When in doubt, call a qualified technician.</div>
@@ -375,7 +467,8 @@ def page(title, body, desc, hero=""):
 
 DIFF = {"OE":"Easy DIY","UE":"Easy DIY","IE":"Easy DIY","CL":"Easy DIY","4C":"Easy DIY","5C":"Easy DIY","SUD":"Easy DIY","F21":"Easy DIY","F20":"Easy DIY",
         "dE":"Moderate DIY","dC":"Moderate DIY","FE":"Moderate DIY","LC":"Moderate DIY","F/dL":"Moderate DIY","F22":"Moderate DIY",
-        "LE":"Pro recommended","PE":"Pro recommended","tE":"Pro recommended","1E":"Pro recommended"}
+        "LE":"Pro recommended","PE":"Pro recommended","tE":"Pro recommended","1E":"Pro recommended",
+        "D80":"Easy DIY","D90":"Easy DIY","F01":"Pro recommended"}
 
 urls = ["index.html"]
 # code pages
@@ -383,27 +476,31 @@ for c in CODES:
     lis = "".join(f"<li>{html.escape(x)}</li>" for x in c["causes"])
     ols = "".join(f"<li>{html.escape(x)}</li>" for x in c["checks"])
     rel = "".join(f'<a href="/{i["slug"]}.html"><span class="br">{i["brand"]} {i["appliance"]}</span><span class="cd">{i["code"]}</span></a>'
-                  for i in CODES if i["brand"] == c["brand"] and i["code"] != c["code"])
+                  for i in CODES if i["brand"] == c["brand"] and i["appliance"] == c["appliance"] and i["code"] != c["code"])
     code_schema = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage",
         "mainEntity": [
-            {"@type": "Question", "name": f"What does {c['brand']} washer error code {c['code']} mean?",
+            {"@type": "Question", "name": f"What does {c['brand']} {c['appliance'].lower()} error code {c['code']} mean?",
              "acceptedAnswer": {"@type": "Answer", "text": c["meaning"]}},
             {"@type": "Question", "name": f"Can I fix {c['brand']} error code {c['code']} myself?",
              "acceptedAnswer": {"@type": "Answer", "text": f"Difficulty: {DIFF.get(c['code'], 'Moderate DIY')}. Start with the safe checks in this guide; if the code returns, a technician is recommended."}}]},
         ensure_ascii=False) + "</script>"
+    SAFETY_NOTE = ("unplug the dryer before opening any panel. On a gas dryer, also close the gas supply valve. "
+                   "Electric dryers run on 240 volts — never work inside one while it is plugged in."
+                   if c["appliance"] == "Dryer" else
+                   "unplug the washer and close its water taps before opening any panel or filter.")
     body = f"""
-<p class="crumb"><a href="/index.html">Home</a> › <a href="/{c['brand'].lower()}-washer-error-codes.html">{c['brand']} {c['appliance']} error codes</a> › {c['code']}</p>
+<p class="crumb"><a href="/index.html">Home</a> › <a href="/{c['brand'].lower()}-{c['appliance'].lower()}-error-codes.html">{c['brand']} {c['appliance']} error codes</a> › {c['code']}</p>
 <div class="codehead"><div class="codebadge"><small>{c['brand']} {c['appliance']}</small>{c['code']}</div>
 <div><h1 class="ptitle" style="margin:0">{c['brand']} {c['appliance']} Error Code {c['code']}</h1>
-<div class="pills"><span class="pill org">{DIFF.get(c['code'],'Moderate DIY')}</span><span class="pill grn">Checked against {c['brand']} documentation</span><span class="pill">Updated Nov 2026</span></div></div></div>
+<div class="pills"><span class="pill org">{DIFF.get(c['code'],'Moderate DIY')}</span><span class="pill grn">Checked against {c['brand']} documentation</span><span class="pill">Updated Dec 2026</span></div></div></div>
 <div class="card"><p class="kicker">What it means</p><p class="meaning">{html.escape(c['meaning'])}</p></div>
 <h2>Most likely causes</h2><ul>{lis}</ul>
 <h2>Safe checks you can do yourself</h2><ol class="steps">{ols}</ol>
 <h2>What a repair usually costs</h2><div class="card"><p class="cost">{html.escape(c['cost'])}</p></div>
 <h2>When to call a professional</h2><p>{html.escape(c['pro'])}</p>
 <div class="verified"><span>✔</span><span><strong>Verified source:</strong> this guide was checked against {c['brand']}'s official documentation for this code, and cross-checked with technician references, on {c.get("verified", "26 Nov 2026")}.</span></div>
-<div class="note">Safety first: unplug the washer and close its water taps before opening any panel or filter. Codes can vary slightly between models — your user manual is the final reference for your exact machine.</div>
-<h2>More {c['brand']} washer codes</h2><div class="grid">{rel}</div>
+<div class="note">Safety first: {SAFETY_NOTE} Codes can vary slightly between models — your user manual is the final reference for your exact machine.</div>
+<h2>More {c['brand']} {c['appliance']} codes</h2><div class="grid">{rel}</div>
 <div class="card" style="border-color:var(--org);background:#fff8f2"><p class="kicker">Still stuck?</p>
 <p style="margin:4px 0 10px"><strong>Ask a Fix:</strong> tell us your brand, model and the code you are seeing — unlisted codes go to the top of our research list and the answer becomes a published guide.</p>
 <a href="/contact.html" style="display:inline-block;background:var(--org);color:#fff;text-decoration:none;font-weight:700;font-family:'Archivo';padding:11px 20px;border-radius:10px">Ask about my code →</a>
@@ -426,23 +523,30 @@ for c in CODES:
     fn = c["slug"] + ".html"
     with open(os.path.join(OUT, fn), "w") as f:
         f.write(page(f"{c['brand']} {c['appliance']} {c['code']} Error", body,
-                     f"{c['brand']} washer error code {c['code']}: {c['meaning']} Causes, safe DIY checks and repair costs."))
+                     f"{c['brand']} {c['appliance'].lower()} error code {c['code']}: {c['meaning']} Causes, safe DIY checks and repair costs."))
     urls.append(fn)
 
 # brand hubs + index
 brands = {}
 for c in CODES:
     brands.setdefault(c["brand"], []).append(c)
+hub_groups = {}
+for c in CODES:
+    hub_groups.setdefault((c["brand"], c["appliance"]), []).append(c)
+APPLIANCE_NOUN = {"Washer": ("washing machines", "washing machine"), "Dryer": ("dryers", "dryer"),
+                  "Dishwasher": ("dishwashers", "dishwasher"), "Fridge": ("refrigerators", "refrigerator"),
+                  "Oven": ("ovens", "oven")}
 hub_links = ""
-for b, items in brands.items():
-    cards = "".join(f'<a href="/{i["slug"]}.html"><span class="br">{b} Washer</span><span class="cd">{i["code"]}</span></a>' for i in items)
-    hub = f'<p class="crumb"><a href="/index.html">Home</a> › {b}</p><p class="kicker">{b} washing machines</p><h1 class="ptitle">{b} Washer Error Codes</h1><p>Every {b} washing machine error code we cover, with its meaning, the most likely causes, safe checks and typical repair costs — each one checked against {b}\'s own documentation.</p><div class="grid">{cards}</div>{NEWSLETTER}'
-    fn = b.lower() + "-washer-error-codes.html"
+for (b, a), items in hub_groups.items():
+    plural, singular = APPLIANCE_NOUN.get(a, (a.lower() + "s", a.lower()))
+    cards = "".join(f'<a href="/{i["slug"]}.html"><span class="br">{b} {a}</span><span class="cd">{i["code"]}</span></a>' for i in items)
+    hub = f'<p class="crumb"><a href="/index.html">Home</a> › {b}</p><p class="kicker">{b} {plural}</p><h1 class="ptitle">{b} {a} Error Codes</h1><p>Every {b} {singular} error code we cover, with its meaning, the most likely causes, safe checks and typical repair costs — each one checked against {b}\'s own documentation.</p><div class="grid">{cards}</div>{NEWSLETTER}'
+    fn = b.lower() + "-" + a.lower() + "-error-codes.html"
     with open(os.path.join(OUT, fn), "w") as f:
-        f.write(page(f"{b} Washer Error Codes", hub, f"Complete list of {b} washing machine error codes with meanings, causes and fixes."))
+        f.write(page(f"{b} {a} Error Codes", hub, f"Complete list of {b} {singular} error codes with meanings, causes and fixes."))
     urls.append(fn)
     cls = "b-lg" if b == "LG" else "b-ss"
-    hub_links += f'<a class="brandcard {cls}" href="/{fn}"><h3>{b}</h3><p>{len(items)} washer error codes decoded →</p></a>'
+    hub_links += f'<a class="brandcard {cls}" href="/{fn}"><h3>{b} {a}</h3><p>{len(items)} {a.lower()} error codes decoded →</p></a>'
 
 allcards = "".join(f'<a data-q="{i["brand"]} {i["code"]} {i["appliance"]}" href="/{i["slug"]}.html"><span class="br">{i["brand"]} {i["appliance"]}</span><span class="cd">{i["code"]}</span></a>' for i in CODES)
 hero = f"""
@@ -454,13 +558,48 @@ hero = f"""
 document.getElementById('q').addEventListener('input',function(){{var v=this.value.toLowerCase().trim();document.querySelectorAll('#codes a').forEach(function(a){{a.classList.toggle('hide',v!==''&&a.dataset.q.toLowerCase().indexOf(v)===-1);}});}});
 </script>
 """
+FINDER_DATA = json.dumps([{"b": i["brand"], "c": i["code"], "a": i["appliance"], "s": i["slug"]} for i in CODES])
+FINDER_BRANDS = "".join(f'<option value="{b}">{b}</option>' for b in sorted(brands))
+FINDER = """
+<div class="card" style="border-color:var(--org);background:#fff8f2"><p class="kicker">Code finder</p>
+<h2 style="margin:2px 0 6px">Find your error code</h2>
+<p style="margin:0 0 12px;color:var(--mut)">Pick your brand, start typing the code on the display, and jump straight to its guide.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<div class="finder" style="flex:0 0 170px;max-width:100%"><select id="fbrand"><option value="">All brands</option>__FINDER_BRANDS__</select></div>
+<div class="finder" style="flex:1;min-width:200px"><input id="fcode" type="text" placeholder="Type a code — OE, 4C, F21…" autocomplete="off"><div class="sugg" id="fsugg" style="display:none"></div></div>
+<button class="fbtn" id="fgo" style="background:var(--org);color:#fff;border-color:var(--org)">Find my code →</button>
+</div></div>
+<script>
+var FD=__FINDER_DATA__;
+var fb=document.getElementById('fbrand'),fc=document.getElementById('fcode'),fs=document.getElementById('fsugg');
+function fnorm(s){return s.toUpperCase().replace(/[^A-Z0-9]/g,'');}
+function fmatches(){var q=fnorm(fc.value);return FD.filter(function(x){return (fb.value===''||x.b===fb.value)&&(q===''||fnorm(x.c).indexOf(q)===0);});}
+function fshow(){var m=fhrefs();if(!fc.value.trim()||!m.length){fs.style.display='none';return;}
+fs.innerHTML=m.map(function(x){return '<a href="/'+x.s+'.html">'+x.c+'<span>'+x.b+' '+x.a+'</span></a>';}).join('');fs.style.display='block';}
+function fhrefs(){return fmatches().slice(0,8);}
+fc.addEventListener('input',fshow);fb.addEventListener('change',fshow);fc.addEventListener('focus',fshow);
+document.addEventListener('click',function(e){if(e.target!==fc&&!fs.contains(e.target))fs.style.display='none';});
+function fgo(){var m=fmatches();if(m.length){location.href='/'+m[0].s+'.html';}else{document.getElementById('codes').scrollIntoView({behavior:'smooth'});}}
+document.getElementById('fgo').addEventListener('click',fgo);
+fc.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();fgo();}});
+</script>
+"""
+FINDER = FINDER.replace("__FINDER_BRANDS__", FINDER_BRANDS).replace("__FINDER_DATA__", FINDER_DATA)
+
 index_body = f"""
+{FINDER}
 <p class="kicker">Start with your brand</p><h2 style="margin-top:4px">Error codes by brand</h2>
 <div class="brandgrid">{hub_links}</div>
+<p class="kicker">Free repair tools</p><h2 style="margin-top:4px">Decide before you spend</h2>
+<div class="toolgrid">
+<a class="toolcard" href="/repair-cost-estimator.html"><h3>Repair Cost Estimator</h3><p>What a professional typically charges for common repairs — pick your appliance and the job.</p></a>
+<a class="toolcard" href="/repair-or-replace.html"><h3>Repair or Replace?</h3><p>Appliance age plus your repair quote in, a clear verdict out — with the maths shown.</p></a>
+<a class="toolcard" href="/symptom-finder.html"><h3>Symptom Finder</h3><p>No code, just a symptom? Start from what the machine is doing wrong and find the matching codes.</p></a>
+</div>
 <p class="kicker" id="codes">Most searched right now</p><h2 style="margin-top:4px">Popular error codes</h2>
 <div class="grid">{allcards}</div>
 <div class="verified"><span>✔</span><span><strong>How we work:</strong> every guide on FixErrorGuide is checked against the manufacturer's own documentation before it is published — no copied forums, no guessed meanings.</span></div>
-<div class="note">We are building the most complete, carefully checked error-code database on the web — brand by brand, code by code. Dishwasher, dryer, refrigerator and oven codes are being added now.</div>
+<div class="note">We are building the most complete, carefully checked error-code database on the web — brand by brand, code by code. Dishwasher, refrigerator and oven codes are being added now.</div>
 {NEWSLETTER}
 """
 with open(os.path.join(OUT, "index.html"), "w") as f:
@@ -483,7 +622,7 @@ ABOUT = f"""
 <li><strong>Safety boundaries:</strong> each guide separates safe owner checks from jobs that need a technician, and says so plainly.</li>
 <li><strong>Honest costs:</strong> typical US repair ranges, parts and labour, so a quote can be judged before anyone is paid.</li></ul>
 <h2>What we cover</h2>
-<p>Washing machines today; dryers, dishwashers, refrigerators and ovens are being added brand by brand, code by code. New guides are published every week.</p>
+<p>Washing machines and dryers today; dishwashers, refrigerators and ovens are being added brand by brand, code by code. New guides are published every week.</p>
 {NEWSLETTER}
 """
 with open(os.path.join(OUT, "about.html"), "w") as f:
@@ -605,6 +744,170 @@ ASK_THANKS_BODY = """
 with open(os.path.join(OUT, "ask-thanks.html"), "w") as f:
     f.write(page("Thanks — your question is in", ASK_THANKS_BODY, "Thank you for your FixErrorGuide question.")
             .replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1))
+
+# ---------------- Free tools: cost estimator, repair-or-replace, symptom finder (Dec 2026) ----------------
+EST_DISCLAIMER = ("Estimates only: typical US professional repair ranges (parts and labour), in line with the "
+                  "per-code cost guidance published across this site. Your actual quote varies by region, brand, "
+                  "model and the exact fault found — always have the diagnosis confirmed before agreeing to a repair.")
+
+REPAIR_JOBS = {
+ "Washer": [
+  ("Drain pump replacement", "$120–$250", "The usual fix for drain errors (LG OE, Samsung 5C, Whirlpool F21) once the filter and hose are clear."),
+  ("Door lock replacement", "$120–$230", "For doors that will not lock or unlock (LG dE, Samsung dC, Whirlpool F/dL and F22)."),
+  ("Water inlet valve replacement", "$130–$250", "For slow filling, no filling, or a valve stuck open (LG IE/FE, Samsung 4C, Whirlpool F20)."),
+  ("Drive belt replacement", "$100–$200", "Top-loaders and older models: drum stops turning while the motor still runs."),
+  ("Suspension rods / dampers", "$100–$220", "For constant unbalanced-load errors (LG UE, Samsung UE) on balanced loads."),
+  ("Control board replacement", "$250–$450", "Dead controls, random codes, or faults that survive every part test. The priciest common washer repair."),
+ ],
+ "Dryer": [
+  ("Heating element replacement", "$150–$300", "The most common reason a dryer runs but produces no heat."),
+  ("Thermal fuse replacement", "$80–$150", "A one-time safety fuse that blows when the dryer overheats — often a sign the vent is clogged."),
+  ("Drive belt replacement", "$100–$180", "Motor runs but the drum does not tumble; a snapped belt is the classic cause."),
+  ("Drum rollers / idler pulley", "$100–$220", "For loud thumping, rumbling or squealing while the drum turns."),
+  ("Door switch replacement", "$90–$160", "Dryer will not start even though the door looks shut."),
+  ("Control board replacement", "$250–$450", "Dead panel or erratic cycles after simpler causes are ruled out."),
+ ],
+ "Dishwasher": [
+  ("Drain pump replacement", "$150–$300", "Standing water in the tub bottom that a filter clean does not fix."),
+  ("Water inlet valve replacement", "$130–$250", "Dishwasher will not fill, or fills very slowly."),
+  ("Heating element replacement", "$150–$280", "Dishes come out cold and wet; water never gets hot."),
+  ("Door latch replacement", "$100–$200", "Cycle will not start because the door will not register as closed."),
+  ("Spray arm replacement", "$80–$160", "Cracked or clogged arms that leave dishes dirty."),
+  ("Control board replacement", "$250–$450", "Dead controls or cycles that stop mid-way with no other cause found."),
+ ],
+ "Fridge": [
+  ("Start relay replacement", "$90–$180", "Clicking sounds and a compressor that will not start — often a cheap part."),
+  ("Evaporator fan motor replacement", "$150–$300", "Freezer cold but the fridge section warm, or a loud fan noise."),
+  ("Defrost heater / thermostat", "$150–$280", "Heavy frost build-up that chokes airflow between freezer and fridge."),
+  ("Water inlet valve (ice maker)", "$130–$250", "Ice maker or water dispenser stopped filling."),
+  ("Control board replacement", "$250–$500", "Erratic temperatures or a dead display after simpler causes are ruled out."),
+  ("Compressor replacement", "$600–$1,200", "The most expensive fridge repair — at this price, replacing the fridge usually wins."),
+ ],
+ "Oven": [
+  ("Bake igniter replacement (gas)", "$150–$300", "Oven will not heat, or takes far too long to preheat."),
+  ("Heating element replacement (electric)", "$120–$250", "Element visibly blistered or broken, or no heat on bake/broil."),
+  ("Temperature sensor replacement", "$120–$220", "Oven runs far hotter or cooler than the dial says."),
+  ("Door gasket replacement", "$90–$180", "Heat leaking around the door; the kitchen gets hot and food cooks unevenly."),
+  ("Thermal fuse replacement", "$100–$200", "Oven completely dead after a self-clean cycle is the classic case."),
+  ("Control board replacement", "$250–$500", "Dead display, error codes that will not clear, or random shutdowns."),
+ ],
+}
+
+APPLIANCE_FACTS = {
+ "Washer":     dict(life=11, repl="$500–$1,200", mid=800),
+ "Dryer":      dict(life=13, repl="$450–$1,100", mid=750),
+ "Dishwasher": dict(life=10, repl="$400–$900", mid=650),
+ "Fridge":     dict(life=14, repl="$900–$2,500", mid=1500),
+ "Oven":       dict(life=15, repl="$500–$1,500", mid=900),
+}
+
+# --- Repair Cost Estimator page ---
+est_tables = ""
+for app, jobs in REPAIR_JOBS.items():
+    rows = "".join(f"<tr><td>{html.escape(j)}</td><td style='white-space:nowrap'><strong>{r}</strong></td><td>{html.escape(n)}</td></tr>" for j, r, n in jobs)
+    est_tables += f'<h2>{app} repair costs</h2><table class="data"><tr><th>Repair job</th><th>Typical cost</th><th>Good to know</th></tr>{rows}</table>'
+ESTIMATOR = f"""
+<p class="kicker">Free tool</p>
+<h1 class="ptitle">Repair Cost Estimator</h1>
+<p>What does a professional repair actually cost? Pick your appliance and the job, and see the typical US price range — parts and labour included — before you agree to anyone's quote.</p>
+<div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap">
+<div style="flex:1;min-width:180px"><label><strong>Appliance</strong></label><br><select class="fin" id="estApp"></select></div>
+<div style="flex:2;min-width:220px"><label><strong>Repair job</strong></label><br><select class="fin" id="estJob"></select></div>
+</div>
+<div id="estOut" style="margin-top:16px"></div></div>
+<script>
+var EJ=__EST_JSON__;
+var ea=document.getElementById('estApp'),ej=document.getElementById('estJob'),eo=document.getElementById('estOut');
+Object.keys(EJ).forEach(function(a){{var o=document.createElement('option');o.value=a;o.textContent=a;ea.appendChild(o);}});
+function estJobs(){{ej.innerHTML='';EJ[ea.value].forEach(function(j,i){{var o=document.createElement('option');o.value=i;o.textContent=j[0];ej.appendChild(o);}});estShow();}}
+function estShow(){{var j=EJ[ea.value][ej.value];eo.innerHTML='<p style="margin:0;font-size:15px;color:var(--mut)">Typical professional cost</p><p style="margin:2px 0 6px;font-family:Archivo;font-weight:900;font-size:30px;color:var(--navy)">'+j[1]+'</p><p style="margin:0">'+j[2]+'</p>';}}
+ea.addEventListener('change',estJobs);ej.addEventListener('change',estShow);estJobs();
+</script>
+{est_tables}
+<div class="note">{EST_DISCLAIMER}</div>
+<p>Repair quote higher than the machine is worth? Run it through our <a href="/repair-or-replace.html">Repair or Replace? tool</a> before you decide.</p>
+{NEWSLETTER}
+"""
+ESTIMATOR = ESTIMATOR.replace("__EST_JSON__", json.dumps(REPAIR_JOBS))
+with open(os.path.join(OUT, "repair-cost-estimator.html"), "w") as f:
+    f.write(page("Repair Cost Estimator — Typical US Prices by Appliance & Job", ESTIMATOR,
+                 "Appliance repair cost estimator: typical US professional prices for common washer, dryer, dishwasher, fridge and oven repairs."))
+urls.append("repair-cost-estimator.html")
+
+# --- Repair or Replace page ---
+fact_rows = "".join(f"<tr><td>{a}</td><td>~{v['life']} years</td><td>{v['repl']}</td></tr>" for a, v in APPLIANCE_FACTS.items())
+REPORREP = f"""
+<p class="kicker">Free tool</p>
+<h1 class="ptitle">Repair or Replace?</h1>
+<p>The repair industry's rule of thumb: if an appliance is past half its expected life <em>and</em> the repair costs more than half the price of a new one, replace it. Enter your numbers and get a clear verdict — with the maths shown.</p>
+<div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap">
+<div style="flex:1;min-width:170px"><label><strong>Appliance</strong></label><br><select class="fin" id="rrApp"></select></div>
+<div style="flex:1;min-width:130px"><label><strong>Age (years)</strong></label><br><input class="fin" id="rrAge" type="number" min="0" max="40" step="1" placeholder="e.g. 8"></div>
+<div style="flex:1;min-width:150px"><label><strong>Repair quote ($)</strong></label><br><input class="fin" id="rrCost" type="number" min="0" step="10" placeholder="e.g. 300"></div>
+</div>
+<p style="margin:14px 0 0"><button class="fbtn" id="rrGo" style="background:var(--org);color:#fff;border-color:var(--org)">Get my verdict →</button></p>
+<div id="rrOut"></div></div>
+<script>
+var RF=__FACT_JSON__;
+var ra=document.getElementById('rrApp');
+Object.keys(RF).forEach(function(a){{var o=document.createElement('option');o.value=a;o.textContent=a;ra.appendChild(o);}});
+document.getElementById('rrGo').addEventListener('click',function(){{
+var f=RF[ra.value],age=parseFloat(document.getElementById('rrAge').value),cost=parseFloat(document.getElementById('rrCost').value),out=document.getElementById('rrOut');
+if(isNaN(age)||isNaN(cost)){{out.innerHTML='<div class="note" style="margin-top:14px">Enter the appliance age and your repair quote to get a verdict.</div>';return;}}
+var agePct=Math.round(age/f.life*100),costPct=Math.round(cost/f.mid*100),cls,title;
+if(age>=f.life||cost>=f.mid){{cls='repl';title='Replace it';}}
+else if(agePct>50&&costPct>50){{cls='repl';title='Lean: replace';}}
+else if(agePct>50||costPct>50){{cls='mid';title='Borderline — repair only if the machine is otherwise solid';}}
+else{{cls='rep';title='Repair it';}}
+out.innerHTML='<div class="verdict '+cls+'"><h3>'+title+'</h3>'
++'<p style="margin:0 0 6px">Your '+ra.value.toLowerCase()+' is <strong>'+age+' years old</strong> — about <strong>'+agePct+'%</strong> of its typical '+f.life+'-year lifespan.</p>'
++'<p style="margin:0 0 6px">The repair quote of <strong>$'+cost+'</strong> is about <strong>'+costPct+'%</strong> of a typical replacement ('+f.repl+', midpoint $'+f.mid+').</p>'
++'<p style="margin:0">'+(cls==='rep'?'Both numbers are on the healthy side of the rule of thumb — a repair should buy you several more good years.':cls==='repl'?'Both numbers argue against sinking more money into this machine — put the repair budget toward a replacement instead.':'One number is past the halfway mark and the other is not. Repairing makes sense if the machine has been reliable and the fault is a simple wear part (belt, pump, fuse); lean toward replacing if it has needed repairs before.')+'</p></div>';
+}});
+</script>
+<h2>Expected lifespans &amp; replacement prices</h2>
+<table class="data"><tr><th>Appliance</th><th>Typical lifespan</th><th>Typical new price (US)</th></tr>{fact_rows}</table>
+<div class="note">{EST_DISCLAIMER} Lifespans are industry averages for major home appliances; premium and budget models vary either side of them.</div>
+<p>Not sure what the repair itself should cost? Check the <a href="/repair-cost-estimator.html">Repair Cost Estimator</a> first.</p>
+{NEWSLETTER}
+"""
+REPORREP = REPORREP.replace("__FACT_JSON__", json.dumps(APPLIANCE_FACTS))
+with open(os.path.join(OUT, "repair-or-replace.html"), "w") as f:
+    f.write(page("Repair or Replace? — The 50% Rule Calculator", REPORREP,
+                 "Should you repair or replace your appliance? Enter its age and your repair quote for a verdict based on expected lifespan and replacement cost."))
+urls.append("repair-or-replace.html")
+
+# --- Symptom Finder page (washer codes we actually cover) ---
+BY_SLUG = {c["slug"]: c for c in CODES}
+SYMPTOMS = [
+ ("Won't drain — water left in the drum", "The cycle ends (or stops) with water still sitting in the drum.", ["lg-washer-oe-error", "samsung-washer-5c-error", "whirlpool-washer-f21-error"]),
+ ("Unbalanced load — won't spin properly", "The washer rocks, walks, or gives up before the spin and the laundry comes out soaking.", ["lg-washer-ue-error", "samsung-washer-ue-error"]),
+ ("Door won't lock — cycle won't start", "You close the door, press start, and nothing happens — or a door code appears.", ["lg-washer-de-error", "samsung-washer-dc-error", "whirlpool-washer-fdl-error", "whirlpool-washer-f22-error"]),
+ ("Leaking water", "Water on the floor, or the machine reports a leak in its base.", ["samsung-washer-lc-error"]),
+ ("Fills slowly — or not at all", "The drum takes forever to fill, or the cycle stops soon after starting.", ["lg-washer-ie-error", "samsung-washer-4c-error", "whirlpool-washer-f20-error"]),
+ ("Overfilling — too much water", "The water level rises higher than it should, or keeps rising.", ["lg-washer-fe-error"]),
+ ("Too many suds", "Foam everywhere, and the machine pauses or extends the cycle to clear it.", ["samsung-washer-sud-error"]),
+ ("Drum won't turn — motor problem", "The drum will not rotate, or the machine stops with a motor error.", ["lg-washer-le-error"]),
+ ("Buttons locked — control lock is on", "The panel will not respond to any button presses.", ["lg-washer-cl-error"]),
+ ("Water level sensor fault", "The machine misjudges the water level, drains oddly, or stops with a sensor error.", ["lg-washer-pe-error", "samsung-washer-1e-error"]),
+ ("Heating / temperature sensor fault", "Hot washes fail, or the machine stops during the heating phase.", ["lg-washer-te-error"]),
+]
+sym_blocks = ""
+for title, desc, slugs in SYMPTOMS:
+    links = "".join(f'<a href="/{s}.html"><span class="br">{BY_SLUG[s]["brand"]} {BY_SLUG[s]["appliance"]}</span><span class="cd">{BY_SLUG[s]["code"]}</span></a>' for s in slugs)
+    sym_blocks += f'<div class="card"><h3 style="margin:0 0 4px;font-size:18px">{html.escape(title)}</h3><p style="margin:0 0 10px;color:var(--mut)">{html.escape(desc)}</p><div class="grid" style="margin:0">{links}</div></div>'
+SYMFINDER = f"""
+<p class="kicker">Free tool</p>
+<h1 class="ptitle">Symptom Finder — Washers</h1>
+<p>No code on the display, or not sure what the code means? Start from what the machine is actually doing. Pick the symptom that matches, and we will show you the error codes that cause it — every one a guide we have checked against the manufacturer's documentation.</p>
+{sym_blocks}
+<div class="note">Seeing a code that is not here yet? Send it through <a href="/contact.html">Ask a Fix</a> — unlisted codes go to the top of our research list.</div>
+{NEWSLETTER}
+"""
+with open(os.path.join(OUT, "symptom-finder.html"), "w") as f:
+    f.write(page("Symptom Finder — Washer Problems & Their Error Codes", SYMFINDER,
+                 "Washer symptom finder: match what your washing machine is doing — won't drain, won't spin, door won't lock, leaks — to the error codes that cause it."))
+urls.append("symptom-finder.html")
 
 SITE_BASE = "https://fixerrorguide.netlify.app"  # switch to https://fixerrorguide.com when the domain is live
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
