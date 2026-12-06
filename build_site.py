@@ -553,13 +553,18 @@ for c in CODES:
     ols = "".join(f"<li>{html.escape(x)}</li>" for x in c["checks"])
     rel = "".join(f'<a href="/{i["slug"]}.html"><span class="br">{i["brand"]} {i["appliance"]}</span><span class="cd">{i["code"]}</span></a>'
                   for i in CODES if i["brand"] == c["brand"] and i["appliance"] == c["appliance"] and i["code"] != c["code"])
+    FAQ_QA = [
+        (f"What does {c['brand']} {c['appliance'].lower()} error code {c['code']} mean?", c["meaning"]),
+        (f"What causes the {c['brand']} {c['code']} error code?",
+         "The most likely causes are: " + "; ".join(x.rstrip(".") for x in c["causes"]) + "."),
+        (f"Can I fix {c['brand']} error code {c['code']} myself, and what does a repair cost?",
+         f"Difficulty: {DIFF.get(c['code'], 'Moderate DIY')}. Start with the safe checks in this guide; if the code returns, a technician is recommended. {c['cost']}"),
+    ]
     code_schema = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage",
-        "mainEntity": [
-            {"@type": "Question", "name": f"What does {c['brand']} {c['appliance'].lower()} error code {c['code']} mean?",
-             "acceptedAnswer": {"@type": "Answer", "text": c["meaning"]}},
-            {"@type": "Question", "name": f"Can I fix {c['brand']} error code {c['code']} myself?",
-             "acceptedAnswer": {"@type": "Answer", "text": f"Difficulty: {DIFF.get(c['code'], 'Moderate DIY')}. Start with the safe checks in this guide; if the code returns, a technician is recommended."}}]},
+        "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ_QA]},
         ensure_ascii=False) + "</script>"
+    faq_html = "<h2>Frequently asked questions</h2>" + "".join(
+        f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in FAQ_QA)
     SAFETY_NOTES = {"Dryer": ("unplug the dryer before opening any panel. On a gas dryer, also close the gas supply valve. "
                                "Electric dryers run on 240 volts — never work inside one while it is plugged in."),
                     "Dishwasher": "unplug the dishwasher and close its water supply valve before opening any panel or filter."}
@@ -576,6 +581,7 @@ for c in CODES:
 <h2>When to call a professional</h2><p>{html.escape(c['pro'])}</p>
 <div class="verified"><span>✔</span><span><strong>Verified source:</strong> this guide was checked against {c['brand']}'s official documentation for this code, and cross-checked with technician references, on {c.get("verified", "26 Nov 2026")}.</span></div>
 <div class="note">Safety first: {SAFETY_NOTE} Codes can vary slightly between models — your user manual is the final reference for your exact machine.</div>
+{faq_html}
 <h2>More {c['brand']} {c['appliance']} codes</h2><div class="grid">{rel}</div>
 <div class="card" style="border-color:var(--org);background:#fff8f2"><p class="kicker">Still stuck?</p>
 <p style="margin:4px 0 10px"><strong>Ask a Fix:</strong> tell us your brand, model and the code you are seeing — unlisted codes go to the top of our research list and the answer becomes a published guide.</p>
@@ -616,7 +622,20 @@ hub_links = ""
 for (b, a), items in hub_groups.items():
     plural, singular = APPLIANCE_NOUN.get(a, (a.lower() + "s", a.lower()))
     cards = "".join(f'<a href="/{i["slug"]}.html"><span class="br">{b} {a}</span><span class="cd">{i["code"]}</span></a>' for i in items)
-    hub = f'<p class="crumb"><a href="/index.html">Home</a> › {b}</p><p class="kicker">{b} {plural}</p><h1 class="ptitle">{b} {a} Error Codes</h1><p>Every {b} {singular} error code we cover, with its meaning, the most likely causes, safe checks and typical repair costs — each one checked against {b}\'s own documentation.</p><div class="grid">{cards}</div>{NEWSLETTER}'
+    HUB_QA = [
+        (f"Where is the error code shown on a {b} {singular}?",
+         f"The code appears on the digital display on the control panel. Write it down exactly as shown — including any letters — before you switch the machine off, so you can look up the right guide."),
+        (f"Are {b} {singular} error codes the same on every model?",
+         f"Most {b} codes mean the same thing across models, but a few vary slightly by model and year. Every guide here is checked against {b}'s own documentation, and your user manual is the final reference for your exact machine."),
+        (f"What should I do first when my {b} {singular} shows an error code?",
+         "Note the code, then switch the machine off and unplug it. Open the code's guide above for the safe checks you can do yourself — many codes clear with a filter clean, a hose check or a simple reset — and check what a fair repair costs before you call anyone."),
+    ]
+    hub_schema = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in HUB_QA]},
+        ensure_ascii=False) + "</script>"
+    hub_faq_html = "<h2>Frequently asked questions</h2>" + "".join(
+        f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in HUB_QA)
+    hub = f'<p class="crumb"><a href="/index.html">Home</a> › {b}</p><p class="kicker">{b} {plural}</p><h1 class="ptitle">{b} {a} Error Codes</h1><p>Every {b} {singular} error code we cover, with its meaning, the most likely causes, safe checks and typical repair costs — each one checked against {b}\'s own documentation.</p><div class="grid">{cards}</div>{hub_faq_html}{hub_schema}{NEWSLETTER}'
     fn = b.lower() + "-" + a.lower() + "-error-codes.html"
     with open(os.path.join(OUT, fn), "w") as f:
         f.write(page(f"{b} {a} Error Codes", hub, f"Complete list of {b} {singular} error codes with meanings, causes and fixes."))
