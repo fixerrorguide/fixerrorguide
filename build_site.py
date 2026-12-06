@@ -308,6 +308,79 @@ CODES = [
    cost="Control board replacement: roughly $250–$450 fitted; the part alone is typically $150–$300.",
    pro="Call a pro in most cases — F01 that survives a 10-minute power reset almost always needs a new main control board, and board replacement must match your exact model.",
    verified="3 Dec 2026"),
+ # ---------------- BOSCH DISHWASHER ----------------
+ dict(brand="Bosch", appliance="Dishwasher", code="E15", slug="bosch-dishwasher-e15-error",
+   meaning="Water protection system activated (E15, also shown as F15) — water has been detected in the base pan under the tub, so the dishwasher stops to prevent flooding.",
+   causes=["A leak from a hose, connection or the inlet valve letting water into the base pan",
+           "A cracked tub, sump or pump housing leaking water downwards",
+           "Oversudsing from the wrong detergent (hand dishwashing liquid) forcing water out of the tub",
+           "A blocked filter causing water to overflow into the base"],
+   checks=["Close the water tap and switch off the appliance, as Bosch advises for E15.",
+           "Look for visible water under or behind the dishwasher and check the supply and drain hose connections for drips.",
+           "Check the detergent: only dishwasher detergent belongs in the dispenser — never hand dishwashing liquid.",
+           "If there is standing water in the base pan, do not keep running the machine; it must be dried out and the leak source found."],
+   cost="Engineer visit and diagnosis: roughly $150–$300. Hose or inlet valve replacement: roughly $150–$350 fitted.",
+   pro="Book a Bosch engineer — E15 means water is sitting in the base of the machine. The pan must be dried out and the leak traced, which usually means pulling the dishwasher out.",
+   desc="Bosch dishwasher error E15: water in the base pan. Learn what triggers it, the safe first checks, and when to call a technician.",
+   verified="6 Dec 2026"),
+ dict(brand="Bosch", appliance="Dishwasher", code="E24", slug="bosch-dishwasher-e24-error",
+   meaning="Drain error (E24, also shown as F24) — water is left in the appliance at the end of the programme because the waste water cannot drain away.",
+   causes=["Blocked or kinked waste water (drain) hose (the most common cause)",
+           "Blocked filters in the tub bottom",
+           "The programme has not finished yet — the display has not reached 0:00",
+           "Drain connection at the sink or garbage disposal blocked"],
+   checks=["Wait until the programme ends (the display shows 0:00) or run the Reset function — E24 during a cycle is often just a cycle still running.",
+           "Check the drain hose along its full length for kinks and blockages, and make sure it is not pushed too far into the standpipe.",
+           "Remove and clean the filters in the tub bottom, then refit them until they click into place.",
+           "If you have a garbage disposal, check the drain connection (knockout plug) is open and the disposal is clear. Run a short cycle to test."],
+   cost="$0 if it was the hose or filters. Drain pump replacement: roughly $150–$300 fitted.",
+   pro="Call a pro if E24 returns with a clear hose, clean filters and a finished programme — the drain pump itself may have failed.",
+   desc="Bosch dishwasher error E24: the drain hose is blocked or kinked. Find the cause and the safe DIY fix.",
+   verified="6 Dec 2026"),
+ dict(brand="Bosch", appliance="Dishwasher", code="E25", slug="bosch-dishwasher-e25-error",
+   meaning="Drain pump error (E25) — the waste water pump is blocked, or its cover is not locked in position, so water cannot be pumped out.",
+   causes=["Food debris or a small object (glass shard, bone) jamming the drain pump impeller",
+           "The pump cover not locked in position after cleaning",
+           "Blocked filters letting debris reach the pump"],
+   checks=["Switch off the appliance, pull out the mains plug and turn off the water tap.",
+           "Remove the filters and scoop out the standing water, then lift out the drain pump cover (it twists off) and remove any debris from the impeller — wear gloves, glass shards are common here.",
+           "Refit the pump cover until it clicks firmly into position, then refit the filters.",
+           "Restore power and water and run a short cycle. If E25 clears, the pump was simply blocked."],
+   cost="$0 if it was debris in the pump. Drain pump replacement: roughly $150–$300 fitted.",
+   pro="Call a pro if the pump makes no sound at all, if E25 returns right after cleaning, or if the impeller will not turn freely.",
+   desc="Bosch dishwasher error E25: the drain pump is blocked. Learn the cause, how to clean the pump, and when to call a pro.",
+   verified="6 Dec 2026"),
+ # ---------------- LG DISHWASHER ----------------
+ dict(brand="LG", appliance="Dishwasher", code="AE", slug="lg-dishwasher-ae-error",
+   meaning="Leak error (AE, also shown as E1 on some models) — water has been detected inside the dishwasher, activating the float switch. The dishwasher keeps draining to protect your floor.",
+   causes=["Oversudsing from the wrong detergent — hand dishwashing liquid or too much detergent is the most common trigger",
+           "The dishwasher is not level, or the door is misaligned, letting water reach the float switch",
+           "A damaged or dirty door gasket letting water leak out of the tub",
+           "A leak from a hose or connection under the machine"],
+   checks=["Check the detergent: use dishwasher detergent only, filled to the marked 15 or 25 line — never dishwashing liquid, and never overfill the dispenser.",
+           "Inspect the door gasket for buildup or damage and clean it with a damp cloth; make sure no rack or tall item is pressing on the door seal.",
+           "Check the unit is level front-to-back and side-to-side with a spirit level; adjust the leveling feet if it is not.",
+           "If there is no visible leak, unplug the dishwasher and dry out the drain pan underneath — if AE returns after that, the float switch or a hidden leak needs a technician."],
+   cost="$0 for a detergent or leveling fix. Door gasket replacement: roughly $100–$200 fitted. Leak repair: roughly $150–$350.",
+   pro="Call a pro if AE persists with the correct detergent, a level unit and a dry drain pan — the leak is internal and the machine usually needs to be pulled out to find it.",
+   desc="LG dishwasher error AE: a leak inside the dishwasher. Find the likely causes, safe checks, and when to call a technician.",
+   verified="6 Dec 2026"),
+ # ---------------- SAMSUNG DISHWASHER ----------------
+ dict(brand="Samsung", appliance="Dishwasher", code="LC", slug="samsung-dishwasher-lc-error",
+   meaning="Leakage error (LC, also shown as LE) — the leak sensor has detected moisture where it should not be. The dishwasher turns itself on and keeps draining until the moisture is gone.",
+   causes=["A leak from the water supply or drain hose, or a loose hose connection",
+           "A worn drain pump gasket leaking during the cycle",
+           "Oversudsing from the wrong detergent or too much rinse aid",
+           "A clogged filter, or the dishwasher leaning forward (not level)"],
+   checks=["Close the water supply valve and switch off the dishwasher at the circuit breaker, as Samsung advises for LC.",
+           "Inspect the water supply and drain hoses along their full length for leaks, kinks or loose connections; tighten any loose connection.",
+           "Check the dishwasher is level front-to-back and side-to-side, and clean the door gasket of debris.",
+           "Clean the filter in the tub bottom and confirm only dishwasher detergent is used, in the right amount.",
+           "Wipe the sensor area under the dishwasher dry and let it dry completely before restoring power — LC often clears once the sensor is dry."],
+   cost="$0 for a hose tightening, filter clean or leveling fix. Hose or pump gasket replacement: roughly $150–$300 fitted.",
+   pro="Call a pro if LC returns after the sensor area is fully dry and the hoses, filter and leveling all check out — the leak is internal (pump, tub or dispenser).",
+   desc="Samsung dishwasher error LC: the leak sensor found moisture. Learn the likely causes and safe checks before calling for service.",
+   verified="6 Dec 2026"),
 ]
 
 CSS = """
@@ -470,7 +543,8 @@ def page(title, body, desc, hero=""):
 DIFF = {"OE":"Easy DIY","UE":"Easy DIY","IE":"Easy DIY","CL":"Easy DIY","4C":"Easy DIY","5C":"Easy DIY","SUD":"Easy DIY","F21":"Easy DIY","F20":"Easy DIY",
         "dE":"Moderate DIY","dC":"Moderate DIY","FE":"Moderate DIY","LC":"Moderate DIY","F/dL":"Moderate DIY","F22":"Moderate DIY",
         "LE":"Pro recommended","PE":"Pro recommended","tE":"Pro recommended","1E":"Pro recommended",
-        "D80":"Easy DIY","D90":"Easy DIY","F01":"Pro recommended"}
+        "D80":"Easy DIY","D90":"Easy DIY","F01":"Pro recommended",
+        "E15":"Pro recommended","E24":"Easy DIY","E25":"Moderate DIY","AE":"Moderate DIY"}
 
 urls = ["index.html"]
 # code pages
@@ -486,10 +560,10 @@ for c in CODES:
             {"@type": "Question", "name": f"Can I fix {c['brand']} error code {c['code']} myself?",
              "acceptedAnswer": {"@type": "Answer", "text": f"Difficulty: {DIFF.get(c['code'], 'Moderate DIY')}. Start with the safe checks in this guide; if the code returns, a technician is recommended."}}]},
         ensure_ascii=False) + "</script>"
-    SAFETY_NOTE = ("unplug the dryer before opening any panel. On a gas dryer, also close the gas supply valve. "
-                   "Electric dryers run on 240 volts — never work inside one while it is plugged in."
-                   if c["appliance"] == "Dryer" else
-                   "unplug the washer and close its water taps before opening any panel or filter.")
+    SAFETY_NOTES = {"Dryer": ("unplug the dryer before opening any panel. On a gas dryer, also close the gas supply valve. "
+                               "Electric dryers run on 240 volts — never work inside one while it is plugged in."),
+                    "Dishwasher": "unplug the dishwasher and close its water supply valve before opening any panel or filter."}
+    SAFETY_NOTE = SAFETY_NOTES.get(c["appliance"], "unplug the washer and close its water taps before opening any panel or filter.")
     body = f"""
 <p class="crumb"><a href="/index.html">Home</a> › <a href="/{c['brand'].lower()}-{c['appliance'].lower()}-error-codes.html">{c['brand']} {c['appliance']} error codes</a> › {c['code']}</p>
 <div class="codehead"><div class="codebadge"><small>{c['brand']} {c['appliance']}</small>{c['code']}</div>
@@ -525,7 +599,7 @@ for c in CODES:
     fn = c["slug"] + ".html"
     with open(os.path.join(OUT, fn), "w") as f:
         f.write(page(f"{c['brand']} {c['appliance']} {c['code']} Error", body,
-                     f"{c['brand']} {c['appliance'].lower()} error code {c['code']}: {c['meaning']} Causes, safe DIY checks and repair costs."))
+                     c.get("desc", f"{c['brand']} {c['appliance'].lower()} error code {c['code']}: {c['meaning']} Causes, safe DIY checks and repair costs.")))
     urls.append(fn)
 
 # brand hubs + index
