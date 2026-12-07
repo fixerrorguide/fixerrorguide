@@ -527,19 +527,19 @@ def page(title, body, desc, hero=""):
 <style>{CSS}</style></head>
 <body>
 <header class="site"><div class="hwrap">
-<a class="logo" href="/index.html">{LOGO_SVG}<span><span class="wm">Fix<b>Error</b>Guide</span><small>APPLIANCE ERROR CODES, DECODED</small></span></a>
-<nav class="main"><a href="/index.html">Home</a><a href="/lg-washer-error-codes.html">LG Codes</a><a href="/samsung-washer-error-codes.html">Samsung Codes</a><a href="/repair-cost-estimator.html">Repair Costs</a><a href="/faq.html">FAQ</a><a href="/about.html">About</a><a href="/contact.html">Ask a Fix</a><span class="social">{social_html()}</span></nav>
+<a class="logo" href="/">{LOGO_SVG}<span><span class="wm">Fix<b>Error</b>Guide</span><small>APPLIANCE ERROR CODES, DECODED</small></span></a>
+<nav class="main"><a href="/">Home</a><a href="/lg-washer-error-codes">LG Codes</a><a href="/samsung-washer-error-codes">Samsung Codes</a><a href="/repair-cost-estimator">Repair Costs</a><a href="/faq">FAQ</a><a href="/about">About</a><a href="/contact">Ask a Fix</a><span class="social">{social_html()}</span></nav>
 </div></header>
 {hero}
 <main>{body}</main>
 <footer class="site"><div class="fwrap">
-<div><a class="logo" href="/index.html">{LOGO_SVG}<span><span class="wm">Fix<b>Error</b>Guide</span><small>APPLIANCE ERROR CODES, DECODED</small></span></a>
+<div><a class="logo" href="/">{LOGO_SVG}<span><span class="wm">Fix<b>Error</b>Guide</span><small>APPLIANCE ERROR CODES, DECODED</small></span></a>
 <p style="font-size:14px;margin:12px 0 0">Every code checked against the manufacturer's own documentation — what it means, what caused it, and what a fair repair costs.</p></div>
-<div><h4>Popular codes</h4><a href="/lg-washer-oe-error.html">LG OE — drain error</a><a href="/samsung-washer-4c-error.html">Samsung 4C — water supply</a><a href="/lg-washer-ue-error.html">LG UE — unbalanced load</a><a href="/samsung-washer-5c-error.html">Samsung 5C — drain error</a></div>
-<div><h4>Free tools</h4><a href="/repair-cost-estimator.html">Repair Cost Estimator</a><a href="/repair-or-replace.html">Repair or Replace?</a><a href="/symptom-finder.html">Symptom Finder</a><a href="/washer-error-code-cheat-sheet.pdf">Washer cheat sheet (PDF)</a></div>
+<div><h4>Popular codes</h4><a href="/lg-washer-oe-error">LG OE — drain error</a><a href="/samsung-washer-4c-error">Samsung 4C — water supply</a><a href="/lg-washer-ue-error">LG UE — unbalanced load</a><a href="/samsung-washer-5c-error">Samsung 5C — drain error</a></div>
+<div><h4>Free tools</h4><a href="/repair-cost-estimator">Repair Cost Estimator</a><a href="/repair-or-replace">Repair or Replace?</a><a href="/symptom-finder">Symptom Finder</a><a href="/washer-error-code-cheat-sheet.pdf">Washer cheat sheet (PDF)</a></div>
 <div><h4>Follow FixErrorGuide</h4><div class="social">{social_html()}</div><p style="font-size:13.5px">New codes and repair walk-throughs every week, on every channel.</p></div>
 </div>
-<div class="fbot">FixErrorGuide — Always unplug an appliance and turn off its water supply before any check. When in doubt, call a qualified technician. · <a href="/privacy.html" style="display:inline;margin:0;font-size:12.5px;color:#cfe0f2;text-decoration:underline">Privacy Policy</a></div>
+<div class="fbot">FixErrorGuide — Always unplug an appliance and turn off its water supply before any check. When in doubt, call a qualified technician. · <a href="/privacy" style="display:inline;margin:0;font-size:12.5px;color:#cfe0f2;text-decoration:underline">Privacy Policy</a></div>
 </footer>
 </body></html>"""
 
@@ -554,7 +554,7 @@ urls = ["index.html"]
 for c in CODES:
     lis = "".join(f"<li>{html.escape(x)}</li>" for x in c["causes"])
     ols = "".join(f"<li>{html.escape(x)}</li>" for x in c["checks"])
-    rel = "".join(f'<a href="/{i["slug"]}.html"><span class="br">{i["brand"]} {i["appliance"]}</span><span class="cd">{i["code"]}</span></a>'
+    rel = "".join(f'<a href="/{i["slug"]}"><span class="br">{i["brand"]} {i["appliance"]}</span><span class="cd">{i["code"]}</span></a>'
                   for i in CODES if i["brand"] == c["brand"] and i["appliance"] == c["appliance"] and i["code"] != c["code"])
     FAQ_QA = [
         (f"What does {c['brand']} {c['appliance'].lower()} error code {c['code']} mean?", c["meaning"]),
@@ -579,7 +579,7 @@ for c in CODES:
                     f'width="{_im["w"]}" height="{_im["h"]}" loading="lazy" style="max-width:100%;height:auto">'
                     f'<figcaption style="font-size:13px;color:var(--mut);margin-top:6px">{html.escape(_im["caption"])}</figcaption></figure>')
     body = f"""
-<p class="crumb"><a href="/index.html">Home</a> › <a href="/{c['brand'].lower()}-{c['appliance'].lower()}-error-codes.html">{c['brand']} {c['appliance']} error codes</a> › {c['code']}</p>
+<p class="crumb"><a href="/">Home</a> › <a href="/{c['brand'].lower()}-{c['appliance'].lower()}-error-codes">{c['brand']} {c['appliance']} error codes</a> › {c['code']}</p>
 <div class="codehead"><div class="codebadge"><small>{c['brand']} {c['appliance']}</small>{c['code']}</div>
 <div><h1 class="ptitle" style="margin:0">{c['brand']} {c['appliance']} Error Code {c['code']}</h1>
 <div class="pills"><span class="pill org">{DIFF.get(c['code'],'Moderate DIY')}</span><span class="pill grn">Checked against {c['brand']} documentation</span><span class="pill">Updated Dec 2026</span></div></div></div>
@@ -595,16 +595,16 @@ for c in CODES:
 <h2>More {c['brand']} {c['appliance']} codes</h2><div class="grid">{rel}</div>
 <div class="card" style="border-color:var(--org);background:#fff8f2"><p class="kicker">Still stuck?</p>
 <p style="margin:4px 0 10px"><strong>Ask a Fix:</strong> tell us your brand, model and the code you are seeing — unlisted codes go to the top of our research list and the answer becomes a published guide.</p>
-<a href="/contact.html" style="display:inline-block;background:var(--org);color:#fff;text-decoration:none;font-weight:700;font-family:'Archivo';padding:11px 20px;border-radius:10px">Ask about my code →</a>
+<a href="/contact" style="display:inline-block;background:var(--org);color:#fff;text-decoration:none;font-weight:700;font-family:'Archivo';padding:11px 20px;border-radius:10px">Ask about my code →</a>
 <p style="margin:10px 0 0;font-size:13px;color:var(--mut)">Every answer is checked against the manufacturer's documentation before it is published.</p>
-<p style="margin:8px 0 0;font-size:13px;color:var(--mut)">Spotted a mistake, or a code we do not cover? <a href="/contact.html?type=report&brand={c['brand']}&code={html.escape(c['code'], quote=True)}">Report a missing or incorrect code</a></p></div>
+<p style="margin:8px 0 0;font-size:13px;color:var(--mut)">Spotted a mistake, or a code we do not cover? <a href="/contact?type=report&brand={c['brand']}&code={html.escape(c['code'], quote=True)}">Report a missing or incorrect code</a></p></div>
 <div class="card" id="feedback"><p class="kicker">Was this guide useful?</p>
 <p style="margin:4px 0 12px"><strong>Did this fix your problem?</strong></p>
 <form action="https://formsubmit.co/fixerrorguide@gmail.com" method="POST" style="display:flex;gap:8px;flex-wrap:wrap">
 <input type="hidden" name="_subject" value="Fix feedback: {c['brand']} {c['code']}">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_next" value="https://fixerrorguide.com/{c['slug']}.html#feedback">
+<input type="hidden" name="_next" value="https://fixerrorguide.com/{c['slug']}#feedback">
 <button class="fbtn" type="submit" name="fixed" value="Yes">Yes, it helped</button>
 <button class="fbtn" type="submit" name="fixed" value="No">No, still broken</button>
 </form>
@@ -631,7 +631,7 @@ APPLIANCE_NOUN = {"Washer": ("washing machines", "washing machine"), "Dryer": ("
 hub_links = ""
 for (b, a), items in hub_groups.items():
     plural, singular = APPLIANCE_NOUN.get(a, (a.lower() + "s", a.lower()))
-    cards = "".join(f'<a href="/{i["slug"]}.html"><span class="br">{b} {a}</span><span class="cd">{i["code"]}</span></a>' for i in items)
+    cards = "".join(f'<a href="/{i["slug"]}"><span class="br">{b} {a}</span><span class="cd">{i["code"]}</span></a>' for i in items)
     HUB_QA = [
         (f"Where is the error code shown on a {b} {singular}?",
          f"The code appears on the digital display on the control panel. Write it down exactly as shown — including any letters — before you switch the machine off, so you can look up the right guide."),
@@ -645,15 +645,15 @@ for (b, a), items in hub_groups.items():
         ensure_ascii=False) + "</script>"
     hub_faq_html = "<h2>Frequently asked questions</h2>" + "".join(
         f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in HUB_QA)
-    hub = f'<p class="crumb"><a href="/index.html">Home</a> › {b}</p><p class="kicker">{b} {plural}</p><h1 class="ptitle">{b} {a} Error Codes</h1><p>Every {b} {singular} error code we cover, with its meaning, the most likely causes, safe checks and typical repair costs — each one checked against {b}\'s own documentation.</p><div class="grid">{cards}</div>{hub_faq_html}{hub_schema}{NEWSLETTER}'
+    hub = f'<p class="crumb"><a href="/">Home</a> › {b}</p><p class="kicker">{b} {plural}</p><h1 class="ptitle">{b} {a} Error Codes</h1><p>Every {b} {singular} error code we cover, with its meaning, the most likely causes, safe checks and typical repair costs — each one checked against {b}\'s own documentation.</p><div class="grid">{cards}</div>{hub_faq_html}{hub_schema}{NEWSLETTER}'
     fn = b.lower() + "-" + a.lower() + "-error-codes.html"
     with open(os.path.join(OUT, fn), "w") as f:
         f.write(page(f"{b} {a} Error Codes", hub, f"Complete list of {b} {singular} error codes with meanings, causes and fixes."))
     urls.append(fn)
     cls = "b-lg" if b == "LG" else "b-ss"
-    hub_links += f'<a class="brandcard {cls}" href="/{fn}"><h3>{b} {a}</h3><p>{len(items)} {a.lower()} error codes decoded →</p></a>'
+    hub_links += f'<a class="brandcard {cls}" href="/{fn[:-5]}"><h3>{b} {a}</h3><p>{len(items)} {a.lower()} error codes decoded →</p></a>'
 
-allcards = "".join(f'<a data-q="{i["brand"]} {i["code"]} {i["appliance"]}" href="/{i["slug"]}.html"><span class="br">{i["brand"]} {i["appliance"]}</span><span class="cd">{i["code"]}</span></a>' for i in CODES)
+allcards = "".join(f'<a data-q="{i["brand"]} {i["code"]} {i["appliance"]}" href="/{i["slug"]}"><span class="br">{i["brand"]} {i["appliance"]}</span><span class="cd">{i["code"]}</span></a>' for i in CODES)
 hero = f"""
 <div class="hero"><h1>Your appliance is talking.<br><span class="hl">We decode it.</span></h1>
 <p>Type the code on your display — get what it means, what most likely caused it, what you can safely fix yourself, and what a fair repair costs.</p>
@@ -681,11 +681,11 @@ var fb=document.getElementById('fbrand'),fc=document.getElementById('fcode'),fs=
 function fnorm(s){return s.toUpperCase().replace(/[^A-Z0-9]/g,'');}
 function fmatches(){var q=fnorm(fc.value);return FD.filter(function(x){return (fb.value===''||x.b===fb.value)&&(q===''||fnorm(x.c).indexOf(q)===0);});}
 function fshow(){var m=fhrefs();if(!fc.value.trim()||!m.length){fs.style.display='none';return;}
-fs.innerHTML=m.map(function(x){return '<a href="/'+x.s+'.html">'+x.c+'<span>'+x.b+' '+x.a+'</span></a>';}).join('');fs.style.display='block';}
+fs.innerHTML=m.map(function(x){return '<a href="/'+x.s+'">'+x.c+'<span>'+x.b+' '+x.a+'</span></a>';}).join('');fs.style.display='block';}
 function fhrefs(){return fmatches().slice(0,8);}
 fc.addEventListener('input',fshow);fb.addEventListener('change',fshow);fc.addEventListener('focus',fshow);
 document.addEventListener('click',function(e){if(e.target!==fc&&!fs.contains(e.target))fs.style.display='none';});
-function fgo(){var m=fmatches();if(m.length){location.href='/'+m[0].s+'.html';}else{document.getElementById('codes').scrollIntoView({behavior:'smooth'});}}
+function fgo(){var m=fmatches();if(m.length){location.href='/'+m[0].s;}else{document.getElementById('codes').scrollIntoView({behavior:'smooth'});}}
 document.getElementById('fgo').addEventListener('click',fgo);
 fc.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();fgo();}});
 </script>
@@ -698,9 +698,9 @@ index_body = f"""
 <div class="brandgrid">{hub_links}</div>
 <p class="kicker">Free repair tools</p><h2 style="margin-top:4px">Decide before you spend</h2>
 <div class="toolgrid">
-<a class="toolcard" href="/repair-cost-estimator.html"><h3>Repair Cost Estimator</h3><p>What a professional typically charges for common repairs — pick your appliance and the job.</p></a>
-<a class="toolcard" href="/repair-or-replace.html"><h3>Repair or Replace?</h3><p>Appliance age plus your repair quote in, a clear verdict out — with the maths shown.</p></a>
-<a class="toolcard" href="/symptom-finder.html"><h3>Symptom Finder</h3><p>No code, just a symptom? Start from what the machine is doing wrong and find the matching codes.</p></a>
+<a class="toolcard" href="/repair-cost-estimator"><h3>Repair Cost Estimator</h3><p>What a professional typically charges for common repairs — pick your appliance and the job.</p></a>
+<a class="toolcard" href="/repair-or-replace"><h3>Repair or Replace?</h3><p>Appliance age plus your repair quote in, a clear verdict out — with the maths shown.</p></a>
+<a class="toolcard" href="/symptom-finder"><h3>Symptom Finder</h3><p>No code, just a symptom? Start from what the machine is doing wrong and find the matching codes.</p></a>
 </div>
 <p class="kicker" id="codes">Most searched right now</p><h2 style="margin-top:4px">Popular error codes</h2>
 <div class="grid">{allcards}</div>
@@ -778,7 +778,7 @@ CONTACT = """
 <input type="hidden" name="_subject" value="Error code question from FixErrorGuide">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_next" value="https://fixerrorguide.com/ask-thanks.html">
+<input type="hidden" name="_next" value="https://fixerrorguide.com/ask-thanks">
 <p><label><strong>Brand</strong></label><br><select name="brand" id="askbrand" required style="__FIELD__"><option value="" selected disabled>Choose your brand</option>__BRAND_OPTIONS__</select></p>
 <p><label><strong>Error code shown</strong></label><br><select name="code" id="askcode" style="__FIELD__"><option value="" selected>Choose the brand first</option></select><input name="code if not listed" style="__FIELD__;margin-top:8px" placeholder="Or type the code exactly as shown on the display"></p>
 <p><label><strong>Model number (if you know it)</strong></label><br><input name="model" style="__FIELD__" placeholder="On a sticker inside the door"></p>
@@ -835,7 +835,7 @@ CONFIRMED_BODY = """
 <p>Your subscription is confirmed. One email a week: one error code decoded in plain English, one fix you can safely do yourself, and what a technician would charge if you can't. No spam, ever, and one click unsubscribes you.</p>
 <div class="card"><p style="margin:0 0 8px"><strong>Your free cheat sheet:</strong></p>
 <p style="margin:0"><a href="/washer-error-code-cheat-sheet.pdf">Download the Washer Error Code Cheat Sheet (PDF)</a> — print it and keep it near the washer.</p></div>
-<p>Machine showing a code right now? Start with the <a href="/lg-washer-error-codes.html">LG codes</a> or the <a href="/samsung-washer-error-codes.html">Samsung codes</a>.</p>
+<p>Machine showing a code right now? Start with the <a href="/lg-washer-error-codes">LG codes</a> or the <a href="/samsung-washer-error-codes">Samsung codes</a>.</p>
 """
 with open(os.path.join(OUT, "confirmed.html"), "w") as f:
     f.write(page("You're in — subscription confirmed", CONFIRMED_BODY, "Your FixErrorGuide newsletter subscription is confirmed.")
@@ -846,7 +846,7 @@ ASK_THANKS_BODY = """
 <h1 class="ptitle">Thanks — your question is in</h1>
 <p>Your question just landed in our inbox. We read every single one; unlisted codes go to the top of our research list, and the most-asked codes become full published guides for everyone.</p>
 <div class="card"><p style="margin:0 0 8px"><strong>While you wait:</strong></p>
-<p style="margin:0">Browse the <a href="/lg-washer-error-codes.html">LG codes</a> or the <a href="/samsung-washer-error-codes.html">Samsung codes</a>, or grab the free <a href="/washer-error-code-cheat-sheet.pdf">Washer Error Code Cheat Sheet (PDF)</a> — every covered code on one printable page.</p></div>
+<p style="margin:0">Browse the <a href="/lg-washer-error-codes">LG codes</a> or the <a href="/samsung-washer-error-codes">Samsung codes</a>, or grab the free <a href="/washer-error-code-cheat-sheet.pdf">Washer Error Code Cheat Sheet (PDF)</a> — every covered code on one printable page.</p></div>
 """
 with open(os.path.join(OUT, "ask-thanks.html"), "w") as f:
     f.write(page("Thanks — your question is in", ASK_THANKS_BODY, "Thank you for your FixErrorGuide question.")
@@ -856,7 +856,7 @@ PRIVACY = """
 <p class="kicker">Legal</p>
 <h1 class="ptitle">Privacy Policy</h1>
 <p><strong>Last updated: December 6, 2026</strong></p>
-<p>FixErrorGuide (fixerrorguide.com) is an independent information site that explains home appliance error codes. This page explains what data we collect when you visit, how it is used, and the choices you have. If anything here is unclear, contact us through the <a href="/contact.html">Ask a Fix page</a> or by email at <a href="mailto:fixerrorguide@gmail.com">fixerrorguide@gmail.com</a>.</p>
+<p>FixErrorGuide (fixerrorguide.com) is an independent information site that explains home appliance error codes. This page explains what data we collect when you visit, how it is used, and the choices you have. If anything here is unclear, contact us through the <a href="/contact">Ask a Fix page</a> or by email at <a href="mailto:fixerrorguide@gmail.com">fixerrorguide@gmail.com</a>.</p>
 <h2>What we collect</h2>
 <p>We do not ask you to create an account, and we never ask for payment details. The data connected with your visit is limited to:</p>
 <ul>
@@ -883,7 +883,7 @@ PRIVACY = """
 <h2>Changes to this policy</h2>
 <p>If we change how we handle data, we will update this page and change the "last updated" date at the top.</p>
 <h2>Contact</h2>
-<p>Questions about this policy: use the <a href="/contact.html">Ask a Fix page</a> or email <a href="mailto:fixerrorguide@gmail.com">fixerrorguide@gmail.com</a>.</p>
+<p>Questions about this policy: use the <a href="/contact">Ask a Fix page</a> or email <a href="mailto:fixerrorguide@gmail.com">fixerrorguide@gmail.com</a>.</p>
 """
 with open(os.path.join(OUT, "privacy.html"), "w") as f:
     f.write(page("Privacy Policy", PRIVACY, "FixErrorGuide privacy policy: what data we collect, how Google Analytics and AdSense cookies work, and how to opt out of personalised ads."))
@@ -969,7 +969,7 @@ ea.addEventListener('change',estJobs);ej.addEventListener('change',estShow);estJ
 </script>
 {est_tables}
 <div class="note">{EST_DISCLAIMER}</div>
-<p>Repair quote higher than the machine is worth? Run it through our <a href="/repair-or-replace.html">Repair or Replace? tool</a> before you decide.</p>
+<p>Repair quote higher than the machine is worth? Run it through our <a href="/repair-or-replace">Repair or Replace? tool</a> before you decide.</p>
 {NEWSLETTER}
 """
 ESTIMATOR = ESTIMATOR.replace("__EST_JSON__", json.dumps(REPAIR_JOBS))
@@ -1012,7 +1012,7 @@ out.innerHTML='<div class="verdict '+cls+'"><h3>'+title+'</h3>'
 <h2>Expected lifespans &amp; replacement prices</h2>
 <table class="data"><tr><th>Appliance</th><th>Typical lifespan</th><th>Typical new price (US)</th></tr>{fact_rows}</table>
 <div class="note">{EST_DISCLAIMER} Lifespans are industry averages for major home appliances; premium and budget models vary either side of them.</div>
-<p>Not sure what the repair itself should cost? Check the <a href="/repair-cost-estimator.html">Repair Cost Estimator</a> first.</p>
+<p>Not sure what the repair itself should cost? Check the <a href="/repair-cost-estimator">Repair Cost Estimator</a> first.</p>
 {NEWSLETTER}
 """
 REPORREP = REPORREP.replace("__FACT_JSON__", json.dumps(APPLIANCE_FACTS))
@@ -1038,14 +1038,14 @@ SYMPTOMS = [
 ]
 sym_blocks = ""
 for title, desc, slugs in SYMPTOMS:
-    links = "".join(f'<a href="/{s}.html"><span class="br">{BY_SLUG[s]["brand"]} {BY_SLUG[s]["appliance"]}</span><span class="cd">{BY_SLUG[s]["code"]}</span></a>' for s in slugs)
+    links = "".join(f'<a href="/{s}"><span class="br">{BY_SLUG[s]["brand"]} {BY_SLUG[s]["appliance"]}</span><span class="cd">{BY_SLUG[s]["code"]}</span></a>' for s in slugs)
     sym_blocks += f'<div class="card"><h3 style="margin:0 0 4px;font-size:18px">{html.escape(title)}</h3><p style="margin:0 0 10px;color:var(--mut)">{html.escape(desc)}</p><div class="grid" style="margin:0">{links}</div></div>'
 SYMFINDER = f"""
 <p class="kicker">Free tool</p>
 <h1 class="ptitle">Symptom Finder — Washers</h1>
 <p>No code on the display, or not sure what the code means? Start from what the machine is actually doing. Pick the symptom that matches, and we will show you the error codes that cause it — every one a guide we have checked against the manufacturer's documentation.</p>
 {sym_blocks}
-<div class="note">Seeing a code that is not here yet? Send it through <a href="/contact.html">Ask a Fix</a> — unlisted codes go to the top of our research list.</div>
+<div class="note">Seeing a code that is not here yet? Send it through <a href="/contact">Ask a Fix</a> — unlisted codes go to the top of our research list.</div>
 {NEWSLETTER}
 """
 with open(os.path.join(OUT, "symptom-finder.html"), "w") as f:
@@ -1056,7 +1056,7 @@ urls.append("symptom-finder.html")
 SITE_BASE = "https://fixerrorguide.com"  # domain live since 2026-12-02; flipped from netlify.app 2026-12-03
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-            "".join(f"<url><loc>{SITE_BASE}/{u}</loc></url>\n" for u in urls) + "</urlset>")
+            "".join(f"<url><loc>{SITE_BASE}/{'' if u == 'index.html' else u[:-5]}</loc></url>\n" for u in urls) + "</urlset>")
 with open(os.path.join(OUT, "robots.txt"), "w") as f:
     f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE_BASE}/sitemap.xml\n")
 with open(os.path.join(OUT, "logo.svg"), "w") as f:
