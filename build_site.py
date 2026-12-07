@@ -5,6 +5,7 @@ Each code page: meaning, causes ranked, safe checks, repair cost, when to call a
 import json, os, html, shutil
 
 OUT = os.path.join(os.path.dirname(__file__), "public")
+SITE_BASE = "https://fixerrorguide.com"  # domain live since 2026-12-02
 os.makedirs(OUT, exist_ok=True)
 
 CODES = [
@@ -511,11 +512,12 @@ NEWSLETTER = """
 <p style="margin:6px 0 0;font-size:13px">Rather not wait for the email? Download directly: <a href="/washer-error-code-cheat-sheet.pdf">Washer cheat sheet</a> &middot; <a href="/dryer-troubleshooting-cheat-sheet.pdf">Dryer cheat sheet</a> &middot; <a href="/fridge-troubleshooting-cheat-sheet.pdf">Fridge cheat sheet</a></p></div>
 """
 
-def page(title, body, desc, hero=""):
+def page(title, body, desc, hero="", canonical=""):
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} | FixErrorGuide</title>
 <meta name="description" content="{html.escape(desc)}">
+{('<link rel="canonical" href="' + canonical + '">') if canonical else ''}
 <meta name="google-site-verification" content="Zue3je6DCsjs6V7oQCbEP70AU7M6sKepnncszhgXf2c">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3KF128VQSR"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-3KF128VQSR');</script>
@@ -615,7 +617,7 @@ for c in CODES:
     fn = c["slug"] + ".html"
     with open(os.path.join(OUT, fn), "w") as f:
         f.write(page(f"{c['brand']} {c['appliance']} {c['code']} Error", body,
-                     c.get("desc", f"{c['brand']} {c['appliance'].lower()} error code {c['code']}: {c['meaning']} Causes, safe DIY checks and repair costs.")))
+                     c.get("desc", f"{c['brand']} {c['appliance'].lower()} error code {c['code']}: {c['meaning']} Causes, safe DIY checks and repair costs."), canonical=f"{SITE_BASE}/{c['slug']}"))
     urls.append(fn)
 
 # brand hubs + index
@@ -648,7 +650,7 @@ for (b, a), items in hub_groups.items():
     hub = f'<p class="crumb"><a href="/">Home</a> › {b}</p><p class="kicker">{b} {plural}</p><h1 class="ptitle">{b} {a} Error Codes</h1><p>Every {b} {singular} error code we cover, with its meaning, the most likely causes, safe checks and typical repair costs — each one checked against {b}\'s own documentation.</p><div class="grid">{cards}</div>{hub_faq_html}{hub_schema}{NEWSLETTER}'
     fn = b.lower() + "-" + a.lower() + "-error-codes.html"
     with open(os.path.join(OUT, fn), "w") as f:
-        f.write(page(f"{b} {a} Error Codes", hub, f"Complete list of {b} {singular} error codes with meanings, causes and fixes."))
+        f.write(page(f"{b} {a} Error Codes", hub, f"Complete list of {b} {singular} error codes with meanings, causes and fixes.", canonical=f"{SITE_BASE}/{fn[:-5]}"))
     urls.append(fn)
     cls = "b-lg" if b == "LG" else "b-ss"
     hub_links += f'<a class="brandcard {cls}" href="/{fn[:-5]}"><h3>{b} {a}</h3><p>{len(items)} {a.lower()} error codes decoded →</p></a>'
@@ -710,7 +712,7 @@ index_body = f"""
 """
 with open(os.path.join(OUT, "index.html"), "w") as f:
     f.write(page("Appliance Error Codes — Meanings, Causes & Fixes", index_body,
-                 "Look up any appliance error code: what it means, likely causes, safe DIY checks and repair costs, by brand.", hero=hero))
+                 "Look up any appliance error code: what it means, likely causes, safe DIY checks and repair costs, by brand.", hero=hero, canonical=f"{SITE_BASE}/"))
 
 ABOUT = f"""
 <p class="kicker">About us</p>
@@ -732,7 +734,7 @@ ABOUT = f"""
 {NEWSLETTER}
 """
 with open(os.path.join(OUT, "about.html"), "w") as f:
-    f.write(page("About FixErrorGuide", ABOUT, "About FixErrorGuide: how our appliance error-code guides are researched, verified and written."))
+    f.write(page("About FixErrorGuide", ABOUT, "About FixErrorGuide: how our appliance error-code guides are researched, verified and written.", canonical=f"{SITE_BASE}/about"))
 urls.append("about.html")
 
 FAQS = [
@@ -760,7 +762,7 @@ FAQ += '<script type="application/ld+json">' + json.dumps({"@context": "https://
     "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQS]},
     ensure_ascii=False) + "</script>"
 with open(os.path.join(OUT, "faq.html"), "w") as f:
-    f.write(page("FAQ — Appliance Error Codes", FAQ, "Answers to the most common questions about appliance error codes, safety, repair costs and how FixErrorGuide works."))
+    f.write(page("FAQ — Appliance Error Codes", FAQ, "Answers to the most common questions about appliance error codes, safety, repair costs and how FixErrorGuide works.", canonical=f"{SITE_BASE}/faq"))
 urls.append("faq.html")
 
 BRAND_CODES = {}
@@ -814,7 +816,7 @@ CONTACT = (CONTACT.replace("__BRAND_OPTIONS__", BRAND_OPTIONS)
                   .replace("__BRAND_CODES_JSON__", json.dumps(BRAND_CODES))
                   .replace("__FIELD__", FIELD))
 with open(os.path.join(OUT, "contact.html"), "w") as f:
-    f.write(page("Ask a Fix — Contact FixErrorGuide", CONTACT, "Ask FixErrorGuide about an appliance error code: send your brand, code and model and we will research it."))
+    f.write(page("Ask a Fix — Contact FixErrorGuide", CONTACT, "Ask FixErrorGuide about an appliance error code: send your brand, code and model and we will research it.", canonical=f"{SITE_BASE}/contact"))
 urls.append("contact.html")
 
 THANKS_BODY = """
@@ -826,7 +828,7 @@ THANKS_BODY = """
 <p style="margin:0"><a href="/washer-error-code-cheat-sheet.pdf">Download the Washer Error Code Cheat Sheet (PDF)</a> — every LG and Samsung washer code on one printable page.</p></div>
 """
 with open(os.path.join(OUT, "thanks.html"), "w") as f:
-    f.write(page("Almost done — check your inbox", THANKS_BODY, "Confirm your FixErrorGuide newsletter subscription.")
+    f.write(page("Almost done — check your inbox", THANKS_BODY, "Confirm your FixErrorGuide newsletter subscription.", canonical=f"{SITE_BASE}/thanks")
             .replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1))
 
 CONFIRMED_BODY = """
@@ -838,7 +840,7 @@ CONFIRMED_BODY = """
 <p>Machine showing a code right now? Start with the <a href="/lg-washer-error-codes">LG codes</a> or the <a href="/samsung-washer-error-codes">Samsung codes</a>.</p>
 """
 with open(os.path.join(OUT, "confirmed.html"), "w") as f:
-    f.write(page("You're in — subscription confirmed", CONFIRMED_BODY, "Your FixErrorGuide newsletter subscription is confirmed.")
+    f.write(page("You're in — subscription confirmed", CONFIRMED_BODY, "Your FixErrorGuide newsletter subscription is confirmed.", canonical=f"{SITE_BASE}/confirmed")
             .replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1))
 
 ASK_THANKS_BODY = """
@@ -849,7 +851,7 @@ ASK_THANKS_BODY = """
 <p style="margin:0">Browse the <a href="/lg-washer-error-codes">LG codes</a> or the <a href="/samsung-washer-error-codes">Samsung codes</a>, or grab the free <a href="/washer-error-code-cheat-sheet.pdf">Washer Error Code Cheat Sheet (PDF)</a> — every covered code on one printable page.</p></div>
 """
 with open(os.path.join(OUT, "ask-thanks.html"), "w") as f:
-    f.write(page("Thanks — your question is in", ASK_THANKS_BODY, "Thank you for your FixErrorGuide question.")
+    f.write(page("Thanks — your question is in", ASK_THANKS_BODY, "Thank you for your FixErrorGuide question.", canonical=f"{SITE_BASE}/ask-thanks")
             .replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1))
 
 PRIVACY = """
@@ -886,7 +888,7 @@ PRIVACY = """
 <p>Questions about this policy: use the <a href="/contact">Ask a Fix page</a> or email <a href="mailto:fixerrorguide@gmail.com">fixerrorguide@gmail.com</a>.</p>
 """
 with open(os.path.join(OUT, "privacy.html"), "w") as f:
-    f.write(page("Privacy Policy", PRIVACY, "FixErrorGuide privacy policy: what data we collect, how Google Analytics and AdSense cookies work, and how to opt out of personalised ads."))
+    f.write(page("Privacy Policy", PRIVACY, "FixErrorGuide privacy policy: what data we collect, how Google Analytics and AdSense cookies work, and how to opt out of personalised ads.", canonical=f"{SITE_BASE}/privacy"))
 urls.append("privacy.html")
 
 # ---------------- Free tools: cost estimator, repair-or-replace, symptom finder (Dec 2026) ----------------
@@ -975,7 +977,7 @@ ea.addEventListener('change',estJobs);ej.addEventListener('change',estShow);estJ
 ESTIMATOR = ESTIMATOR.replace("__EST_JSON__", json.dumps(REPAIR_JOBS))
 with open(os.path.join(OUT, "repair-cost-estimator.html"), "w") as f:
     f.write(page("Repair Cost Estimator — Typical US Prices by Appliance & Job", ESTIMATOR,
-                 "Appliance repair cost estimator: typical US professional prices for common washer, dryer, dishwasher, fridge and oven repairs."))
+                 "Appliance repair cost estimator: typical US professional prices for common washer, dryer, dishwasher, fridge and oven repairs.", canonical=f"{SITE_BASE}/repair-cost-estimator"))
 urls.append("repair-cost-estimator.html")
 
 # --- Repair or Replace page ---
@@ -1018,7 +1020,7 @@ out.innerHTML='<div class="verdict '+cls+'"><h3>'+title+'</h3>'
 REPORREP = REPORREP.replace("__FACT_JSON__", json.dumps(APPLIANCE_FACTS))
 with open(os.path.join(OUT, "repair-or-replace.html"), "w") as f:
     f.write(page("Repair or Replace? — The 50% Rule Calculator", REPORREP,
-                 "Should you repair or replace your appliance? Enter its age and your repair quote for a verdict based on expected lifespan and replacement cost."))
+                 "Should you repair or replace your appliance? Enter its age and your repair quote for a verdict based on expected lifespan and replacement cost.", canonical=f"{SITE_BASE}/repair-or-replace"))
 urls.append("repair-or-replace.html")
 
 # --- Symptom Finder page (washer codes we actually cover) ---
@@ -1050,10 +1052,9 @@ SYMFINDER = f"""
 """
 with open(os.path.join(OUT, "symptom-finder.html"), "w") as f:
     f.write(page("Symptom Finder — Washer Problems & Their Error Codes", SYMFINDER,
-                 "Washer symptom finder: match what your washing machine is doing — won't drain, won't spin, door won't lock, leaks — to the error codes that cause it."))
+                 "Washer symptom finder: match what your washing machine is doing — won't drain, won't spin, door won't lock, leaks — to the error codes that cause it.", canonical=f"{SITE_BASE}/symptom-finder"))
 urls.append("symptom-finder.html")
 
-SITE_BASE = "https://fixerrorguide.com"  # domain live since 2026-12-02; flipped from netlify.app 2026-12-03
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
             "".join(f"<url><loc>{SITE_BASE}/{'' if u == 'index.html' else u[:-5]}</loc></url>\n" for u in urls) + "</urlset>")
