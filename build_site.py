@@ -385,6 +385,72 @@ CODES = [
    pro="Call a pro if LC returns after the sensor area is fully dry and the hoses, filter and leveling all check out — the leak is internal (pump, tub or dispenser).",
    desc="Samsung dishwasher error LC: the leak sensor found moisture. Learn the likely causes and safe checks before calling for service.",
    verified="6 Dec 2026"),
+ # ---------------- SAMSUNG REFRIGERATOR ----------------
+ dict(brand="Samsung", appliance="Refrigerator", code="22E", slug="samsung-refrigerator-22e-error",
+   meaning="Fridge fan error (22E, also shown as 22C) — the fan that circulates cold air in the refrigerator compartment is not turning as it should.",
+   causes=["Ice or frost built up around the fridge fan, often after the door was left open too long",
+           "A door gasket that does not seal, letting moist air in to freeze around the fan",
+           "The fridge fan motor itself has failed"],
+   checks=["Move perishable food to a cooler or another refrigerator first.",
+           "Unplug the refrigerator and leave the doors open for a few hours so any ice around the fan melts, as Samsung advises for 22E.",
+           "Check the door gaskets make full contact all the way around and that nothing inside stops the doors closing completely.",
+           "Plug the refrigerator back in, close the doors and resume normal operation. If 22E returns, request service."],
+   cost="$0 if a manual defrost clears it. Fridge fan motor replacement: roughly $250–$450 fitted.",
+   pro="Call a pro if 22E returns after a full defrost with sealing doors — the fan motor or its circuit has likely failed.",
+   desc="Samsung refrigerator error 22E (22C): the fridge fan is not turning. Learn the safe defrost fix and when to call for service.",
+   verified="8 Dec 2026"),
+ dict(brand="Samsung", appliance="Refrigerator", code="21E", slug="samsung-refrigerator-21e-error",
+   meaning="Freezer fan error (21E) — the electronics are not sensing rotation feedback from the freezer fan when it is supposed to be turning.",
+   causes=["The freezer fan is frozen up with ice, usually from a door left open or a gap in the door gasket",
+           "The freezer is packed so full the doors cannot close completely",
+           "The freezer fan motor itself has failed"],
+   checks=["Check the unit is not packed so full that it prevents the doors from closing completely.",
+           "Check the door gaskets make a full contact connection all the way around the door.",
+           "If you wish, defrost the unit: move the food out, unplug the refrigerator and leave the doors open until the ice melts.",
+           "Plug it back in and watch whether 21E returns. Samsung advises requesting service if it does."],
+   cost="$0 if defrosting and fixing the door seal clears it. Freezer fan motor replacement: roughly $250–$450 fitted.",
+   pro="Call a pro if 21E returns after defrosting with doors that seal — the fan motor or its feedback circuit needs testing.",
+   desc="Samsung refrigerator error 21E: the freezer fan is not turning. Learn the likely causes, safe checks and repair costs.",
+   verified="8 Dec 2026"),
+ dict(brand="Samsung", appliance="Refrigerator", code="OF OF", slug="samsung-refrigerator-of-of-error",
+   meaning="Cooling Off Mode (OF OF, also shown as O FF or OFF OFF) — the refrigerator is in demo or shop mode, so cooling is switched off. This is not a fault and service is not required.",
+   causes=["Cooling Off Mode was switched on, often by holding panel buttons during cleaning or setup",
+           "The refrigerator was left in demo mode after being on display in a store"],
+   checks=["Locate the top two buttons on the left side of the outside front control panel (the most common layout).",
+           "Touch and hold both buttons together for 5–8 seconds, until a chime sounds.",
+           "Wait a few moments and confirm the display does not return to OF OF. If it does, repeat the hold.",
+           "On newer models a third button (top right of the panel) may also be needed — check your user manual for your exact model."],
+   cost="$0 — no repair is needed. Cooling should resume once Cooling Off Mode is switched off.",
+   pro="No pro needed for OF OF itself. Call one only if the refrigerator still does not cool after the mode is off and temperatures have had 24 hours to recover.",
+   desc="Samsung refrigerator OF OF: Cooling Off (demo) mode is on, so nothing cools. Learn how to switch it off in seconds.",
+   verified="8 Dec 2026"),
+ # ---------------- LG REFRIGERATOR ----------------
+ dict(brand="LG", appliance="Refrigerator", code="Er FF", slug="lg-refrigerator-er-ff-error",
+   meaning="Freezer fan error (Er FF, also shown as E FF or F) — ice or frost buildup is preventing the freezer fan motor from turning.",
+   causes=["Ice or frost around the freezer fan motor, often from a door not fully closed or an overfilled freezer",
+           "A damaged or dirty door gasket letting moist air in",
+           "The freezer fan motor itself has failed"],
+   checks=["Move food to another refrigerator or an insulated cooler, and place dry towels on the floor around the refrigerator.",
+           "Unplug the refrigerator and leave both doors fully open for at least 24 hours so the ice melts naturally — up to three days in winter. Do not use a hair dryer.",
+           "Wipe away remaining moisture inside with a dry towel.",
+           "Plug the refrigerator back in and allow 24–48 hours for normal temperatures. If Er FF remains after defrosting, LG advises service."],
+   cost="$0 if a manual defrost clears it. Freezer fan motor replacement: roughly $250–$450 fitted.",
+   pro="Call a pro if Er FF returns after a full defrost — the fan motor, or the defrost system letting ice build up, needs diagnosis.",
+   desc="LG refrigerator error Er FF: ice is stopping the freezer fan. Learn the safe defrost fix and when to call for service.",
+   verified="8 Dec 2026"),
+ dict(brand="LG", appliance="Refrigerator", code="Er rF", slug="lg-refrigerator-er-rf-error",
+   meaning="Refrigerator fan error (Er rF, also shown as E rF) — the fan motor in the refrigerator compartment is not working properly, usually because frost has built up around it.",
+   causes=["Frost buildup around the refrigerator fan from doors not closing completely, hot food stored inside, or a door left open",
+           "Blocked air vents inside the refrigerator compartment",
+           "The refrigerator fan motor itself has failed"],
+   checks=["Unplug the refrigerator (or trip its breaker) for two minutes to reset it, then restore power.",
+           "If Er rF reappears, manually defrost: move the food out, empty the ice bin, unplug the unit and leave the doors open for at least eight hours with towels in and around it.",
+           "Dry the inside with a towel, close the doors, plug the refrigerator back in and wait 24–48 hours for normal operation.",
+           "Make sure vents are not blocked and both doors are level, aligned and closing completely; check the French-door gasket for tears."],
+   cost="$0 if a reset or manual defrost clears it. Refrigerator fan motor replacement: roughly $250–$450 fitted.",
+   pro="Call a pro if Er rF persists after a reset and a full manual defrost — LG advises repair service at that point.",
+   desc="LG refrigerator error Er rF: the fridge fan is not working, usually frost. Learn the reset and defrost fix.",
+   verified="8 Dec 2026"),
 ]
 
 CSS = """
@@ -549,7 +615,8 @@ DIFF = {"OE":"Easy DIY","UE":"Easy DIY","IE":"Easy DIY","CL":"Easy DIY","4C":"Ea
         "dE":"Moderate DIY","dC":"Moderate DIY","FE":"Moderate DIY","LC":"Moderate DIY","F/dL":"Moderate DIY","F22":"Moderate DIY",
         "LE":"Pro recommended","PE":"Pro recommended","tE":"Pro recommended","1E":"Pro recommended",
         "D80":"Easy DIY","D90":"Easy DIY","F01":"Pro recommended",
-        "E15":"Pro recommended","E24":"Easy DIY","E25":"Moderate DIY","AE":"Moderate DIY"}
+        "E15":"Pro recommended","E24":"Easy DIY","E25":"Moderate DIY","AE":"Moderate DIY",
+        "22E":"Moderate DIY","21E":"Moderate DIY","OF OF":"Easy DIY","Er FF":"Moderate DIY","Er rF":"Moderate DIY"}
 
 urls = ["index.html"]
 # code pages
@@ -572,7 +639,8 @@ for c in CODES:
         f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in FAQ_QA)
     SAFETY_NOTES = {"Dryer": ("unplug the dryer before opening any panel. On a gas dryer, also close the gas supply valve. "
                                "Electric dryers run on 240 volts — never work inside one while it is plugged in."),
-                    "Dishwasher": "unplug the dishwasher and close its water supply valve before opening any panel or filter."}
+                    "Dishwasher": "unplug the dishwasher and close its water supply valve before opening any panel or filter.",
+                    "Refrigerator": "unplug the refrigerator before opening any panel, and move perishable food to a cooler before a manual defrost."}
     SAFETY_NOTE = SAFETY_NOTES.get(c["appliance"], "unplug the washer and close its water taps before opening any panel or filter.")
     img_html = ""
     if c.get("img"):
@@ -615,9 +683,27 @@ for c in CODES:
 {NEWSLETTER}
 """
     fn = c["slug"] + ".html"
+    if c.get("desc"):
+        meta_desc = c["desc"]
+    else:
+        # Short auto description (<160 chars): brand + appliance + code + as
+        # much of the meaning's first sentence as fits, cut only at a clause
+        # boundary so the promise stays complete, not cut mid-thought.
+        import re as _re
+        _m = _re.sub(r"\s*\([^)]*\)", "", c["meaning"]).split(". ")[0].rstrip(".")
+        _prefix = f"{c['brand']} {c['appliance'].lower()} error {c['code']}: "
+        _suffix = ". Causes, safe checks and repair costs."
+        meta_desc = _prefix + _m[0].lower() + _m[1:] + _suffix
+        if len(meta_desc) >= 160:
+            _clause = _m.split(" — ")[0].rstrip(" ,;:")
+            meta_desc = _prefix + _clause[0].lower() + _clause[1:] + _suffix
+        if len(meta_desc) >= 160:
+            _budget = 159 - len(_prefix) - len(_suffix)
+            _cut = _m[:_budget].rsplit(" ", 1)[0].rstrip(" ,;:")
+            meta_desc = _prefix + _cut[0].lower() + _cut[1:] + _suffix
     with open(os.path.join(OUT, fn), "w") as f:
         f.write(page(f"{c['brand']} {c['appliance']} {c['code']} Error", body,
-                     c.get("desc", f"{c['brand']} {c['appliance'].lower()} error code {c['code']}: {c['meaning']} Causes, safe DIY checks and repair costs."), canonical=f"{SITE_BASE}/{c['slug']}"))
+                     meta_desc, canonical=f"{SITE_BASE}/{c['slug']}"))
     urls.append(fn)
 
 # brand hubs + index
@@ -1052,7 +1138,7 @@ SYMFINDER = f"""
 """
 with open(os.path.join(OUT, "symptom-finder.html"), "w") as f:
     f.write(page("Symptom Finder — Washer Problems & Their Error Codes", SYMFINDER,
-                 "Washer symptom finder: match what your washing machine is doing — won't drain, won't spin, door won't lock, leaks — to the error codes that cause it.", canonical=f"{SITE_BASE}/symptom-finder"))
+                 "Washer symptom finder: match what your machine is doing — won't drain, won't spin, leaks — to the error codes that cause it.", canonical=f"{SITE_BASE}/symptom-finder"))
 urls.append("symptom-finder.html")
 
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
