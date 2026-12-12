@@ -808,6 +808,29 @@ def official_source(c):
         label = f"Bosch's official dishwasher error-code index (includes {c['code']})"
     return url, label
 
+def last_updated(c):
+    """Real, documented last-update date for a code page — never the build date.
+
+    Basis (project records): the 8 Dec 2026 priority batch updated every one
+    of the 40 code pages then on the site (upload-staging-fix-priority
+    MANIFEST.txt lists all 40), adding the manufacturer official-source link
+    above — each distinct URL opened and verified that day — and the page
+    illustration; the oven and refrigerator batches were themselves verified
+    8 Dec 2026, and the air-conditioner batch was verified 10 Dec 2026
+    (logs/supervisor-2026-12-08.md, logs/supervisor-2026-12-10.md, and the
+    per-code `verified` field; the first 15 washer pages default to the
+    26 Nov 2026 launch verification). So the last update is the later of the
+    page's own verification date and 8 Dec 2026. When a page is genuinely
+    reviewed again, set an explicit `updated` field on its code dict.
+    """
+    from datetime import datetime
+    if c.get("updated"):
+        return c["updated"]
+    verified = c.get("verified", "26 Nov 2026")
+    floor = "8 Dec 2026"
+    fmt = "%d %b %Y"
+    return verified if datetime.strptime(verified, fmt) > datetime.strptime(floor, fmt) else floor
+
 BRAND_ACCENT = {"LG": "#a50034", "Samsung": "#1428a0", "Whirlpool": "#155e8a",
                 "Bosch": "#5a6b82", "GE": "#0b6e4f", "Frigidaire": "#b34a00", "Daikin": "#009edb"}
 def code_illustration(c):
@@ -896,6 +919,7 @@ for c in CODES:
                   for i in _rel_items)
     _diff = c.get("diff", DIFF.get(c["code"], "Moderate DIY"))
     _src_url, _src_label = official_source(c)
+    _updated = last_updated(c)
     FAQ_QA = [
         (f"What does {c['brand']} {c['appliance'].lower()} error code {c['code']} mean?", c["meaning"]),
         (f"What causes the {c['brand']} {c['code']} error code?",
@@ -936,7 +960,7 @@ for c in CODES:
 <h2>Safe checks you can do yourself</h2><ol class="steps">{ols}</ol>
 <h2>What a repair usually costs</h2><div class="card"><p class="cost">{html.escape(c['cost'])}</p></div>
 <h2>When to call a professional</h2><p>{html.escape(c['pro'])}</p>
-<div class="verified"><span>✔</span><span><strong>Verified source:</strong> this guide was checked against {c['brand']}'s official documentation for this code, and cross-checked with technician references, on {c.get("verified", "26 Nov 2026")}. <a href="{html.escape(_src_url, quote=True)}" target="_blank" rel="noopener">Official source: {html.escape(_src_label)} ↗</a></span></div>
+<div class="verified"><span>✔</span><span><strong>Verified source:</strong> this guide was checked against {c['brand']}'s official documentation for this code, and cross-checked with technician references, on {c.get("verified", "26 Nov 2026")}. <a href="{html.escape(_src_url, quote=True)}" target="_blank" rel="noopener">Official source: {html.escape(_src_label)} ↗</a><br><strong>Last updated:</strong> {_updated}.</span></div>
 <div class="note">Safety first: {SAFETY_NOTE} Codes can vary slightly between models — your user manual is the final reference for your exact machine.</div>
 {faq_html}
 <h2>More {c['appliance'].lower()} error codes</h2><div class="grid">{rel}</div>
@@ -1106,6 +1130,55 @@ index_body = f"""
 with open(os.path.join(OUT, "index.html"), "w") as f:
     f.write(page("Appliance Error Codes — Meanings, Causes & Fixes", index_body,
                  "Look up any appliance error code: what it means, likely causes, safe DIY checks and repair costs, by brand.", hero=hero, canonical=f"{SITE_BASE}/"))
+
+# --- Custom 404 page (served by Cloudflare Workers assets with
+# not_found_handling="404-page" in wrangler.jsonc) ---
+_POPULAR_SLUGS = ["lg-washer-oe-error", "samsung-washer-4c-error",
+                  "lg-washer-ue-error", "samsung-washer-5c-error",
+                  "lg-washer-ie-error", "lg-dryer-d80-error",
+                  "bosch-dishwasher-e15-error", "lg-refrigerator-er-ff-error"]
+_by_slug = {i["slug"]: i for i in CODES}
+_popular_cards = "".join(
+    f'<a data-q="{_by_slug[s]["brand"]} {_by_slug[s]["code"]} {_by_slug[s]["appliance"]}" href="/{s}">'
+    f'<span class="br">{_by_slug[s]["brand"]} {_by_slug[s]["appliance"]}</span>'
+    f'<span class="cd">{_by_slug[s]["code"]}</span></a>'
+    for s in _POPULAR_SLUGS if s in _by_slug)
+NOT_FOUND = """
+<style>.searchwrap{position:relative;max-width:560px;margin:18px 0;text-align:left}.sugg a.act{background:#fff4ec}.sugg .none{padding:12px 14px;color:var(--mut);font-weight:600}</style>
+<p class="kicker">404 — Page not found</p>
+<h1 class="ptitle">This page does not exist</h1>
+<p>The link you followed may be old, or the page may have moved. Search for your error code instead — type the brand and the code on your display:</p>
+<div class="searchwrap"><div class="searchbox" style="box-shadow:0 4px 16px rgba(10,37,64,.12);border:1px solid var(--line)"><input id="q" type="text" placeholder="Try: LG OE, Samsung 4C, UE…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="qsugg"><button id="qgo" type="button">Find my code</button></div><div class="sugg" id="qsugg" role="listbox" style="display:none"></div></div>
+<p class="kicker">Most searched right now</p><h2 style="margin-top:4px">Popular error codes</h2>
+<div class="grid">__POPULAR_CARDS__</div>
+<div class="note">Or start again from the <a href="/">home page</a>, browse <a href="/#brands">error codes by brand</a>, or send us the code through <a href="/contact">Ask a Fix</a> — unlisted codes go to the top of our research list.</div>
+<script>
+var QD=__HERO_DATA__;
+var qin=document.getElementById('q'),qbox=document.getElementById('qsugg'),qsel=0;
+function qnorm(s){return s.toUpperCase().replace(/[^A-Z0-9]/g,'');}
+function qmatches(){var words=qin.value.toLowerCase().trim().split(/\\s+/).filter(Boolean);
+return QD.filter(function(x){var hay=(x.b+' '+x.c+' '+x.a).toLowerCase();
+return words.every(function(w){return hay.split(' ').some(function(t){return t.indexOf(w)===0;})||qnorm(x.c).indexOf(qnorm(w))===0;});}).slice(0,8);}
+function qshow(){var m=qmatches();
+if(!qin.value.trim()){qbox.style.display='none';qin.setAttribute('aria-expanded','false');return;}
+if(!m.length){qbox.innerHTML='<div class="none">No matching code yet — try a brand and code, like LG OE or Samsung 4C</div>';}
+else{if(qsel>=m.length)qsel=0;qbox.innerHTML=m.map(function(x,i){return '<a href="/'+x.s+'"'+(i===qsel?' class="act"':'')+'>'+x.b+' '+x.c+'<span>'+x.a+'</span></a>';}).join('');}
+qbox.style.display='block';qin.setAttribute('aria-expanded','true');}
+qin.addEventListener('input',function(){qsel=0;qshow();});
+qin.addEventListener('focus',qshow);
+qin.addEventListener('keydown',function(e){var m=qmatches();
+if(e.key==='ArrowDown'){e.preventDefault();qsel=Math.min(qsel+1,m.length-1);qshow();}
+else if(e.key==='ArrowUp'){e.preventDefault();qsel=Math.max(qsel-1,0);qshow();}
+else if(e.key==='Enter'){e.preventDefault();if(m.length)location.href='/'+m[qsel].s;}
+else if(e.key==='Escape'){qbox.style.display='none';qin.setAttribute('aria-expanded','false');}});
+document.getElementById('qgo').addEventListener('click',function(){var m=qmatches();if(m.length&&qin.value.trim())location.href='/'+m[0].s;else qin.focus();});
+document.addEventListener('click',function(e){if(e.target!==qin&&!qbox.contains(e.target)){qbox.style.display='none';qin.setAttribute('aria-expanded','false');}});
+</script>
+"""
+NOT_FOUND = NOT_FOUND.replace("__POPULAR_CARDS__", _popular_cards).replace("__HERO_DATA__", FINDER_DATA)
+with open(os.path.join(OUT, "404.html"), "w") as f:
+    f.write(page("Page Not Found", NOT_FOUND,
+                 "This page does not exist on FixErrorGuide. Search for your appliance error code or browse popular codes by brand."))
 
 ABOUT = f"""
 <p class="kicker">About us</p>
