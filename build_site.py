@@ -784,7 +784,7 @@ NEWSLETTER = """
 <p style="margin:6px 0 0;font-size:13px">Rather not wait for the email? Download directly: <a href="/washer-error-code-cheat-sheet.pdf">Washer cheat sheet</a> &middot; <a href="/dryer-troubleshooting-cheat-sheet.pdf">Dryer cheat sheet</a> &middot; <a href="/fridge-troubleshooting-cheat-sheet.pdf">Fridge cheat sheet</a></p></div>
 """
 
-def page(title, body, desc, hero="", canonical="", image=""):
+def page(title, body, desc, hero="", canonical="", image="/images/home-appliances.webp"):
     og = ""
     if canonical and not canonical.endswith(("/thanks", "/confirmed", "/ask-thanks")):
         t, d = html.escape(title + " | FixErrorGuide", quote=True), html.escape(desc, quote=True)
@@ -1180,7 +1180,8 @@ for (b, a), items in hub_groups.items():
     hub = f'<p class="crumb"><a href="/">Home</a> › {b}</p><p class="kicker">{b} {plural}</p><h1 class="ptitle">{b} {a} Error Codes</h1><p>Every {b} {singular} error code we cover, with its meaning, the most likely causes, safe checks and typical repair costs — each one checked against {b}\'s own documentation.</p><div class="grid">{cards}</div>{hub_faq_html}{hub_schema}{NEWSLETTER}'
     fn = b.lower() + "-" + a.lower().replace(" ", "-") + "-error-codes.html"
     with open(os.path.join(OUT, fn), "w") as f:
-        f.write(page(f"{b} {a} Error Codes", hub, f"Complete list of {b} {singular} error codes with meanings, causes and fixes.", canonical=f"{SITE_BASE}/{fn[:-5]}"))
+        f.write(page(f"{b} {a} Error Codes", hub, f"Complete list of {b} {singular} error codes with meanings, causes and fixes.", canonical=f"{SITE_BASE}/{fn[:-5]}",
+                     image=f"/images/code-{a.lower().replace(' ', '-')}-{sum(b.encode()) % 3 + 1}.webp"))
     urls.append(fn)
     cls = "b-lg" if b == "LG" else "b-ss"
     _grad = {"Whirlpool": "linear-gradient(135deg,#0e3a66,#155e8a)",
