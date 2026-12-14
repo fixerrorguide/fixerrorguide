@@ -784,12 +784,29 @@ NEWSLETTER = """
 <p style="margin:6px 0 0;font-size:13px">Rather not wait for the email? Download directly: <a href="/washer-error-code-cheat-sheet.pdf">Washer cheat sheet</a> &middot; <a href="/dryer-troubleshooting-cheat-sheet.pdf">Dryer cheat sheet</a> &middot; <a href="/fridge-troubleshooting-cheat-sheet.pdf">Fridge cheat sheet</a></p></div>
 """
 
-def page(title, body, desc, hero="", canonical=""):
+def page(title, body, desc, hero="", canonical="", image=""):
+    og = ""
+    if canonical and not canonical.endswith(("/thanks", "/confirmed", "/ask-thanks")):
+        t, d = html.escape(title + " | FixErrorGuide", quote=True), html.escape(desc, quote=True)
+        og = (f'<meta property="og:type" content="website">\n'
+              f'<meta property="og:site_name" content="FixErrorGuide">\n'
+              f'<meta property="og:title" content="{t}">\n'
+              f'<meta property="og:description" content="{d}">\n'
+              f'<meta property="og:url" content="{canonical}">\n'
+              + (f'<meta property="og:image" content="{SITE_BASE}{image}">\n' if image else '')
+              + f'<meta name="twitter:card" content="{"summary_large_image" if image else "summary"}">\n'
+              f'<meta name="twitter:title" content="{t}">\n'
+              f'<meta name="twitter:description" content="{d}">\n'
+              + (f'<meta name="twitter:image" content="{SITE_BASE}{image}">\n' if image else ''))
+        if canonical == SITE_BASE + "/":
+            og += ('<script type="application/ld+json">{"@context":"https://schema.org",'
+                   '"@type":"WebSite","name":"FixErrorGuide","url":"' + SITE_BASE + '/"}</script>\n')
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} | FixErrorGuide</title>
 <meta name="description" content="{html.escape(desc)}">
 {('<link rel="canonical" href="' + canonical + '">') if canonical else ''}
+{og.rstrip()}
 <meta name="google-site-verification" content="Zue3je6DCsjs6V7oQCbEP70AU7M6sKepnncszhgXf2c">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3KF128VQSR"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-3KF128VQSR');</script>
@@ -983,6 +1000,45 @@ def code_illustration(c):
             f'<title>{html.escape(alt)}</title>{body_svg}</svg>'
             f'<figcaption style="font-size:13px;color:var(--mut);margin-top:6px">{html.escape(caption)}</figcaption></figure>')
 
+# Illustrative photos per appliance category (AI-generated for FixErrorGuide,
+# 2026-12-14; generic appliances, no manufacturer artwork or logos).
+# Three scenes per category, rotated by slug so pages do not all look alike.
+CODE_IMAGE_SCENES = {
+    "Washer": ["front-load washing machine control panel and round door in a bright laundry room",
+               "laundry being loaded into an open front-load washing machine",
+               "technician checking the drain filter at the bottom front of a washing machine"],
+    "Dryer": ["front-load tumble dryer with a round door in a laundry room",
+              "lint filter being pulled from a clothes dryer",
+              "folded warm towels beside an open clothes dryer"],
+    "Dishwasher": ["open dishwasher with racks of clean plates in a modern kitchen",
+                   "dishwasher control panel buttons and door handle",
+                   "dishwasher filter being cleaned at the bottom of the tub"],
+    "Refrigerator": ["stainless French-door refrigerator in a bright kitchen",
+                     "open refrigerator shelves with food and light frost on the back panel",
+                     "refrigerator door water and ice dispenser"],
+    "Oven": ["stainless electric range with glass cooktop and oven window",
+             "oven control knobs and digital temperature display",
+             "open oven with a glowing heating element and empty racks"],
+    "Air Conditioner": ["wall-mounted split air conditioner indoor unit in a living room",
+                        "outdoor air conditioner condenser unit beside a house wall",
+                        "remote control pointed at a wall-mounted air conditioner"],
+}
+_CODE_PHOTO_COUNTER = {}
+def code_photo(c):
+    """Return (src, alt, caption) for this code page's illustrative photo.
+    Scenes rotate evenly within each appliance category in page order."""
+    scenes = CODE_IMAGE_SCENES[c["appliance"]]
+    _n = _CODE_PHOTO_COUNTER.get(c["appliance"], 0)
+    _CODE_PHOTO_COUNTER[c["appliance"]] = _n + 1
+    idx = _n % len(scenes)
+    cat = c["appliance"].lower().replace(" ", "-")
+    src = f"/images/code-{cat}-{idx + 1}.webp"
+    alt = (f"{c['brand']} {c['appliance'].lower()} error code {c['code']} guide — "
+           f"illustrative photo of a {scenes[idx]}")
+    caption = (f"Illustrative photo for the {c['brand']} {c['code']} guide: {scenes[idx]}. "
+               "Generic appliance shown — your model's layout may differ.")
+    return src, alt, caption
+
 DIFF = {"OE":"Easy DIY","UE":"Easy DIY","IE":"Easy DIY","CL":"Easy DIY","4C":"Easy DIY","5C":"Easy DIY","SUD":"Easy DIY","F21":"Easy DIY","F20":"Easy DIY",
         "dE":"Moderate DIY","dC":"Moderate DIY","FE":"Moderate DIY","LC":"Moderate DIY","F/dL":"Moderate DIY","F22":"Moderate DIY",
         "LE":"Pro recommended","PE":"Pro recommended","tE":"Pro recommended","1E":"Pro recommended",
@@ -1024,14 +1080,16 @@ for c in CODES:
                     "Air Conditioner": ("switch the air conditioner off at its breaker before any check, and never open the indoor or outdoor unit "
                                         "or touch the wiring between them — it carries mains power, and refrigerant work needs a licensed technician.")}
     SAFETY_NOTE = SAFETY_NOTES.get(c["appliance"], "unplug the washer and close its water taps before opening any panel or filter.")
-    img_html = ""
+    _photo_src, _photo_alt, _photo_caption = code_photo(c)
+    img_html = (f'<figure style="margin:18px 0"><img src="{_photo_src}" alt="{html.escape(_photo_alt, quote=True)}" '
+                f'width="1200" height="675" loading="lazy" '
+                f'style="max-width:100%;height:auto;border-radius:14px;border:1px solid var(--line)">'
+                f'<figcaption style="font-size:13px;color:var(--mut);margin-top:6px">{html.escape(_photo_caption)}</figcaption></figure>')
     if c.get("img"):
         _im = c["img"]
-        img_html = (f'<figure style="margin:18px 0"><img src="{_im["src"]}" alt="{html.escape(_im["alt"], quote=True)}" '
+        img_html += (f'<figure style="margin:18px 0"><img src="{_im["src"]}" alt="{html.escape(_im["alt"], quote=True)}" '
                     f'width="{_im["w"]}" height="{_im["h"]}" loading="lazy" style="max-width:100%;height:auto">'
                     f'<figcaption style="font-size:13px;color:var(--mut);margin-top:6px">{html.escape(_im["caption"])}</figcaption></figure>')
-    else:
-        img_html = code_illustration(c)
     body = f"""
 <p class="crumb"><a href="/">Home</a> › <a href="/{c['brand'].lower()}-{c['appliance'].lower().replace(' ', '-')}-error-codes">{c['brand']} {c['appliance']} error codes</a> › {c['code']}</p>
 <div class="codehead"><div class="codebadge"><small>{c['brand']} {c['appliance']}</small>{c['code']}</div>
@@ -1087,7 +1145,7 @@ for c in CODES:
             meta_desc = _prefix + _cut[0].lower() + _cut[1:] + _suffix
     with open(os.path.join(OUT, fn), "w") as f:
         f.write(page(f"{c['brand']} {c['appliance']} {c['code']} Error", body,
-                     meta_desc, canonical=f"{SITE_BASE}/{c['slug']}"))
+                     meta_desc, canonical=f"{SITE_BASE}/{c['slug']}", image=_photo_src))
     urls.append(fn)
 
 # brand hubs + index
@@ -1635,6 +1693,10 @@ IMG_OUT = os.path.join(OUT, "images")
 os.makedirs(IMG_OUT, exist_ok=True)
 for _img in ("home-appliances.webp", "appliance-repair.webp"):
     shutil.copyfile(os.path.join(IMG_SRC, _img), os.path.join(IMG_OUT, _img))
+for _cat in CODE_IMAGE_SCENES:
+    for _i in range(1, len(CODE_IMAGE_SCENES[_cat]) + 1):
+        _img = f"code-{_cat.lower().replace(' ', '-')}-{_i}.webp"
+        shutil.copyfile(os.path.join(IMG_SRC, _img), os.path.join(IMG_OUT, _img))
 with open(os.path.join(IMG_OUT, "samsung-washer-5c-display.svg"), "w") as f:
     f.write(SAMSUNG_5C_SVG)
 
