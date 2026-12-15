@@ -855,7 +855,7 @@ NEWSLETTER = """
 <p style="margin:6px 0 0;font-size:13px">Rather not wait for the email? Download directly: <a href="/washer-error-code-cheat-sheet.pdf">Washer cheat sheet</a> &middot; <a href="/dryer-troubleshooting-cheat-sheet.pdf">Dryer cheat sheet</a> &middot; <a href="/fridge-troubleshooting-cheat-sheet.pdf">Fridge cheat sheet</a></p></div>
 """
 
-def page(title, body, desc, hero="", canonical="", image="/images/home-appliances.webp"):
+def page(title, body, desc, hero="", canonical="", image="/images/display-home.webp"):
     og = ""
     if canonical and not canonical.endswith(("/thanks", "/confirmed", "/ask-thanks")):
         t, d = html.escape(title + " | FixErrorGuide", quote=True), html.escape(desc, quote=True)
@@ -1098,18 +1098,12 @@ CODE_IMAGE_SCENES = {
 }
 _CODE_PHOTO_COUNTER = {}
 def code_photo(c):
-    """Return (src, alt, caption) for this code page's illustrative photo.
-    Scenes rotate evenly within each appliance category in page order."""
-    scenes = CODE_IMAGE_SCENES[c["appliance"]]
-    _n = _CODE_PHOTO_COUNTER.get(c["appliance"], 0)
-    _CODE_PHOTO_COUNTER[c["appliance"]] = _n + 1
-    idx = _n % len(scenes)
-    cat = c["appliance"].lower().replace(" ", "-")
-    src = f"/images/code-{cat}-{idx + 1}.webp"
-    alt = (f"{c['brand']} {c['appliance'].lower()} error code {c['code']} guide — "
-           f"illustrative photo of a {scenes[idx]}")
-    caption = (f"Illustrative photo for the {c['brand']} {c['code']} guide: {scenes[idx]}. "
-               "Generic appliance shown — your model's layout may differ.")
+    """Each appliance's own picture with this page's code on its display."""
+    src = f"/images/display-{c['slug']}.webp"
+    alt = (f"{c['brand']} {c['appliance'].lower()} display showing error code {c['code']}")
+    caption = (f"Illustrative display for the {c['brand']} {c['appliance'].lower()}: "
+               f"error code {c['code']} as it appears on the control panel. "
+               "Your model's panel layout may differ.")
     return src, alt, caption
 
 DIFF = {"OE":"Easy DIY","UE":"Easy DIY","IE":"Easy DIY","CL":"Easy DIY","4C":"Easy DIY","5C":"Easy DIY","SUD":"Easy DIY","F21":"Easy DIY","F20":"Easy DIY",
@@ -1254,7 +1248,7 @@ for (b, a), items in hub_groups.items():
     fn = b.lower() + "-" + a.lower().replace(" ", "-") + "-error-codes.html"
     with open(os.path.join(OUT, fn), "w") as f:
         f.write(page(f"{b} {a} Error Codes", hub, f"Complete list of {b} {singular} error codes with meanings, causes and fixes.", canonical=f"{SITE_BASE}/{fn[:-5]}",
-                     image=f"/images/code-{a.lower().replace(' ', '-')}-{sum(b.encode()) % 3 + 1}.webp"))
+                     image=f"/images/display-hub-{b.lower()}-{a.lower().replace(' ', '-')}.webp"))
     urls.append(fn)
     cls = "b-lg" if b == "LG" else "b-ss"
     _grad = {"Whirlpool": "linear-gradient(135deg,#0e3a66,#155e8a)",
@@ -1272,7 +1266,7 @@ hero = f"""
 <p>Type the code on your display — get what it means, what most likely caused it, what you can safely fix yourself, and what a fair repair costs.</p>
 <div class="searchwrap"><div class="searchbox"><input id="q" type="text" placeholder="Try: LG OE, Samsung 4C, UE…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="qsugg"><button id="qgo" type="button">Find my code</button></div><div class="sugg" id="qsugg" role="listbox" style="display:none"></div></div>
 <div class="stats"><div class="stat"><b>{len(CODES)}+</b><span>codes decoded</span></div><div class="stat"><b>{len(brands)}</b><span>brands covered</span></div><div class="stat"><b>100%</b><span>checked vs manuals</span></div><div class="stat"><b>$0</b><span>cost to use</span></div></div>
-<img src="/images/home-appliances.webp" alt="Row of front load washing machines in a laundry — appliance error code guides for washers, dryers and dishwashers" width="1200" height="627" style="max-width:100%;height:auto;border-radius:14px;margin-top:26px;box-shadow:0 10px 30px rgba(0,0,0,.25)"></div>
+<img src="/images/display-home.webp" alt="Appliance display showing error codes OE, 4C, E15, F21, UE and dE — FixErrorGuide decodes them" width="1200" height="675" style="max-width:100%;height:auto;border-radius:14px;margin-top:26px;box-shadow:0 10px 30px rgba(0,0,0,.25)"></div>
 <script>
 var QD=__HERO_DATA__;
 var qin=document.getElementById('q'),qbox=document.getElementById('qsugg'),qsel=0;
@@ -1456,7 +1450,6 @@ CONTACT = """
 <p class="kicker">Ask a fix</p>
 <h1 class="ptitle">Tell us your code — we will decode it</h1>
 <p>Machine showing a code we have not covered yet, or a guide that did not solve it? Send the details below. Unlisted codes go to the top of our research list, and the answer is published as a new guide for everyone.</p>
-<figure style="margin:18px 0"><img src="/images/appliance-repair.webp" alt="Appliance repair technician holding a lighted screwdriver — ask a fix about your appliance error code" width="1023" height="681" loading="lazy" style="max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line)"><figcaption style="font-size:13px;color:var(--mut);margin-top:6px">Photo: Wonderlane via Flickr, CC BY 2.0 — a professional appliance repairman with his lighted screwdriver.</figcaption></figure>
 <div class="card"><form action="https://formsubmit.co/fixerrorguide@gmail.com" method="POST">
 <input type="hidden" name="_subject" value="Error code question from FixErrorGuide">
 <input type="hidden" name="_template" value="table">
@@ -1765,12 +1758,9 @@ SAMSUNG_5C_SVG = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400"
 IMG_SRC = os.path.join(os.path.dirname(__file__), "assets", "images")
 IMG_OUT = os.path.join(OUT, "images")
 os.makedirs(IMG_OUT, exist_ok=True)
-for _img in ("home-appliances.webp", "appliance-repair.webp"):
-    shutil.copyfile(os.path.join(IMG_SRC, _img), os.path.join(IMG_OUT, _img))
-for _cat in CODE_IMAGE_SCENES:
-    for _i in range(1, len(CODE_IMAGE_SCENES[_cat]) + 1):
-        _img = f"code-{_cat.lower().replace(' ', '-')}-{_i}.webp"
-        shutil.copyfile(os.path.join(IMG_SRC, _img), os.path.join(IMG_OUT, _img))
+import glob as _glob
+for _p in _glob.glob(os.path.join(IMG_SRC, "display-*.webp")):
+    shutil.copyfile(_p, os.path.join(IMG_OUT, os.path.basename(_p)))
 with open(os.path.join(IMG_OUT, "samsung-washer-5c-display.svg"), "w") as f:
     f.write(SAMSUNG_5C_SVG)
 
