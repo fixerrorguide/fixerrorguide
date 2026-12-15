@@ -852,7 +852,7 @@ NEWSLETTER = """
 <p>Three printable one-pagers: every LG and Samsung washer code, plus dryer and fridge symptom checklists — what it means and the first safe check. Plus one decoded code and one do-it-yourself fix in your inbox, every week.</p>
 <form action="https://buttondown.com/api/emails/embed-subscribe/fixerrorguide" method="post" onsubmit="var b=this.querySelector('button');b.textContent='Sending…';b.disabled=true;"><input type="email" name="email" required placeholder="Your email address"><button type="submit">Send my cheat sheet</button></form>
 <p style="margin:12px 0 0;font-size:13px">Free PDFs &middot; No spam &middot; Unsubscribe anytime</p>
-<p style="margin:6px 0 0;font-size:13px">Rather not wait for the email? Download directly: <a href="/washer-error-code-cheat-sheet.pdf">Washer cheat sheet</a> &middot; <a href="/dryer-troubleshooting-cheat-sheet.pdf">Dryer cheat sheet</a> &middot; <a href="/fridge-troubleshooting-cheat-sheet.pdf">Fridge cheat sheet</a></p></div>
+<p style="margin:6px 0 0;font-size:13px">Rather not wait for the email? Download directly: <a href="/error-code-cheat-sheet.pdf">Complete cheat sheet (all codes)</a> &middot; <a href="/washer-error-code-cheat-sheet.pdf">Washer cheat sheet</a> &middot; <a href="/dryer-troubleshooting-cheat-sheet.pdf">Dryer cheat sheet</a> &middot; <a href="/fridge-troubleshooting-cheat-sheet.pdf">Fridge cheat sheet</a></p></div>
 """
 
 def page(title, body, desc, hero="", canonical="", image="/images/display-home.webp"):
@@ -1763,5 +1763,9 @@ for _p in _glob.glob(os.path.join(IMG_SRC, "display-*.webp")):
     shutil.copyfile(_p, os.path.join(IMG_OUT, os.path.basename(_p)))
 with open(os.path.join(IMG_OUT, "samsung-washer-5c-display.svg"), "w") as f:
     f.write(SAMSUNG_5C_SVG)
+
+# --- cheat-sheet PDFs (rule 2026-12-15: regenerate with every new code batch) ---
+from make_cheatsheets import build_cheatsheets
+build_cheatsheets(CODES)
 
 print(f"Generated {len(urls)} pages:", ", ".join(urls))
