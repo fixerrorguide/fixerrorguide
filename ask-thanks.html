@@ -114,6 +114,37 @@ table.data tr:nth-child(even) td{background:#f6f9fd}
 .verdict.rep{background:#e7f6f0;border-color:#bfe8d8}
 .verdict.repl{background:#fdeeee;border-color:#f3c2c2}
 .verdict.mid{background:#fff8e6;border-color:#ecd27a}
+
+/* --- visual polish 2026-12-18 (DESIGN.md): pattern, accents, focus, touch targets --- */
+html{scroll-behavior:smooth}
+::selection{background:var(--org);color:#fff}
+img{max-width:100%;height:auto}
+.hero{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 2px,transparent 2px 14px),linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#155e8a 100%)}
+.hero h1 .hl{background:linear-gradient(transparent 82%,rgba(255,107,26,.55) 82%)}
+.stat{backdrop-filter:blur(3px);transition:.15s}
+.stat:hover{border-color:rgba(255,138,61,.65);transform:translateY(-2px)}
+nav.main a{position:relative;padding-bottom:3px}
+nav.main a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--org);transition:width .18s}
+nav.main a:hover::after{width:100%}
+h2{display:flex;align-items:center;gap:10px}
+h2::before{content:"";flex:0 0 auto;width:5px;height:1.05em;border-radius:3px;background:var(--org)}
+.card{border-top:3px solid transparent;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-top-color:var(--org);box-shadow:0 8px 24px rgba(10,37,64,.10)}
+.grid a,.toolcard{border-top:3px solid transparent}
+.grid a:hover,.toolcard:hover{border-top-color:var(--org)}
+ol.steps li{transition:border-color .15s,box-shadow .15s}
+ol.steps li:hover{border-color:#ffc9a8;box-shadow:0 6px 18px rgba(10,37,64,.09)}
+ol.steps li::before{box-shadow:0 4px 10px rgba(255,107,26,.4)}
+.codebadge{border-bottom:5px solid var(--org)}
+.searchbox button,.newsletter button,.fbtn{min-height:48px;box-shadow:0 6px 16px rgba(255,107,26,.35);transition:transform .15s,box-shadow .15s}
+.searchbox button:hover,.newsletter button:hover,.fbtn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(255,107,26,.42)}
+.searchbox button:active,.newsletter button:active,.fbtn:active{transform:translateY(0)}
+.searchbox input,.newsletter input,.finder select,.finder input,select.fin,input.fin{min-height:48px;font-size:16px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(255,107,26,.55);outline-offset:2px}
+table.data tbody tr:hover td,table.data tr:hover td{background:#fff4ec}
+footer.site a{transition:color .15s,transform .15s}
+footer.site a:hover{transform:translateX(3px)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.grid a:hover,.toolcard:hover,.brandcard:hover,.stat:hover,.searchbox button:hover,.newsletter button:hover,.fbtn:hover,footer.site a:hover{transform:none}}
 </style></head>
 <body>
 <header class="site"><div class="hwrap">
