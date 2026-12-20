@@ -651,7 +651,7 @@ CODES = [
            "A one-off electronic glitch after a power interruption"],
    checks=["Reset the refrigerator: unplug it from the wall outlet, wait about five minutes, then plug it back in.",
            "Check whether Er CO has cleared and the display responds normally.",
-           "If the code returns, stop using the refrigerator as little as possible and contact LG Customer Support — LG lists Er CO among internal-component errors needing service.",
+           "If the code returns, use the refrigerator as little as possible and contact LG Customer Support — LG lists Er CO among internal-component errors needing service.",
            "Do not disassemble the refrigerator or replace internal parts yourself — LG warns this risks fire, electric shock and serious injury."],
    cost="$0 if the reset clears a one-off glitch. Board or wiring repair: roughly $300–$600 fitted, priced after diagnosis.",
    pro="Call LG service if Er CO remains after the reset — a faulty circuit or disconnected wire needs a technician's inspection.",
